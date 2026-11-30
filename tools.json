@@ -1408,6 +1408,49 @@
         "key": "games.badge",
         "text": "4 languages"
       }
+    },
+    {
+      "slug": "commands",
+      "name": "Universal AI Commands",
+      "url": "https://tekideki.github.io/Universal-AI-Commands/",
+      "repo": "https://github.com/TekiDeki/Universal-AI-Commands",
+      "path": "/commands",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#818cf8",
+      "glyph": "/AI",
+      "tag": {
+        "key": "commands.tag",
+        "text": "1,012 AI commands across 30 domains, offline in one file."
+      },
+      "desc": {
+        "key": "commands.desc",
+        "text": "Universal encyclopedia of 1,012 standardized AI commands across 30 domains, strictly separated from 54 verified native platform commands for Midjourney, Stable Diffusion, ChatGPT, Claude, Cursor, Suno and Runway. Includes Prompt Builder, comparison matrix, duplicate validator and JSON/CSV/Markdown export."
+      },
+      "features": [
+        {
+          "key": "commands.f1",
+          "text": "1,012 commands"
+        },
+        {
+          "key": "commands.f2",
+          "text": "30 domains"
+        },
+        {
+          "key": "commands.f3",
+          "text": "Prompt Builder"
+        },
+        {
+          "key": "commands.f4",
+          "text": "4 languages"
+        }
+      ],
+      "size": {
+        "key": "commands.badge",
+        "text": "30 domains"
+      }
     }
   ]
 }

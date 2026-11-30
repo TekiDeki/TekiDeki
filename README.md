@@ -485,6 +485,20 @@ Nine games · four languages · streak and record · no upload · light and dark
 
 <br>
 
+
+<br>
+
+### /AI [Universal AI Commands](https://github.com/TekiDeki/Universal-AI-Commands)
+
+**1,012 AI commands across 30 domains, offline in one file.**
+
+Universal encyclopedia of 1,012 standardized AI commands across 30 domains and 136 categories, strictly separated from 54 verified native platform commands and parameters for Midjourney, Stable Diffusion, ChatGPT, Claude, Cursor, GitHub Copilot, Suno, Udio, ElevenLabs, Runway and Perplexity. Includes an interactive Prompt Builder, side-by-side comparison matrix, live duplicate validator, custom commands, favorites and JSON/CSV/Markdown export.
+
+1,012 unique commands · 30 domains · 54 verified native platform commands · Prompt Builder · 4 languages (EN, RO, SR Latin, SR Cyrillic) · offline PWA · zero external dependencies
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Universal-AI-Commands/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Universal-AI-Commands)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Universal-AI-Commands/blob/main/LICENSE)
 ---
 
 ## 🧠 How I build
@@ -558,6 +572,7 @@ if a short link (`/convert`, `/money`) is missing from `site/_redirects`.
 | 📊 CSV-Desk | **[tekideki.github.io/CSV-Desk](https://tekideki.github.io/CSV-Desk/)** |
 | #️⃣ Hash-Desk | **[tekideki.github.io/Hash-Desk](https://tekideki.github.io/Hash-Desk/)** |
 | 🎮 Games | **[games.freehtml.dev](https://games.freehtml.dev/)** |
+| /AI Universal AI Commands | **[tekideki.github.io/Universal-AI-Commands](https://tekideki.github.io/Universal-AI-Commands/)** |
 
 **Personal site:** [freeHTML.dev](https://freehtml.dev/)
 
