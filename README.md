@@ -490,11 +490,11 @@ Nine games · four languages · streak and record · no upload · light and dark
 
 ### /AI [Universal AI Commands](https://github.com/TekiDeki/Universal-AI-Commands)
 
-**1,034 AI commands, Live Prompt Linter (0-100), Workspaces, 5 Compilers, 14 Workflows & zero-dep CLI (`v1.5.0`).**
+**1,034 AI commands, Prompt Optimizer, Linter (0-100), Workspaces, API cURL & zero-dep CLI (`v1.6.0`).**
 
-Universal AI prompt studio with 1,034 standardized commands across 30 domains and 139 categories, strictly separated from 76 verified native platform commands and API flags (Midjourney v6/v7, Stable Diffusion/FLUX/ComfyUI, ChatGPT, Claude Code, Aider, Cursor, GitHub Copilot, OpenAI/Anthropic/Gemini APIs, Suno, Udio, ElevenLabs, Runway, Perplexity). Includes a Live Prompt Quality Linter (0-100 + 1-click fixes), Project Workspaces Switcher, Multi-Platform Compiler, Conflict Detector & Synergy Engine, 14 Workflow Chains, 12 System Profiles (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Copilot, ChatGPT, API JSON), Prompt Diff A/B + Token Estimator, Team Packs (`.uac.json` & `#pack=...`), `Ctrl+K` Command Palette, and a zero-dependency Node.js CLI (`scripts/uac.mjs`).
+Universal AI prompt studio with 1,034 standardized commands across 30 domains and 139 categories, strictly separated from 76 verified native platform commands and API flags (Midjourney v6/v7, Stable Diffusion/FLUX/ComfyUI, ChatGPT, Claude Code, Aider, Cursor, GitHub Copilot, OpenAI/Anthropic/Gemini APIs, Suno, Udio, ElevenLabs, Runway, Perplexity). Includes a Prompt Optimizer (reverse-engineer & upgrade any raw prompt), Live Prompt Quality Linter (0-100 + 1-click fixes), Project Workspaces Switcher, Multi-Platform Compiler + 1-click API `cURL` export (OpenAI/Anthropic/Gemini), Conflict Detector & Synergy Engine, 14 Workflow Chains, 12 System Profiles (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Copilot, ChatGPT, API JSON), Prompt Diff A/B + Token Estimator, Team Packs (`.uac.json` & `#pack=...`), `Ctrl+K` Command Palette + `?` Shortcuts Cheatsheet, and a zero-dependency Node.js CLI (`uac` / `scripts/uac.mjs`).
 
-1,034 unique commands · 30 domains · 76 verified native flags · Live Linter 0-100 · Workspaces · 5 Compilers · 14 Workflows · 12 Profiles · Diff A/B · `.uac.json` Team Packs · Zero-Dep CLI · 4 languages · offline PWA
+1,034 unique commands · 30 domains · 76 verified native flags · Prompt Optimizer · Live Linter 0-100 · Workspaces · 5 Compilers + API cURL · 14 Workflows · 12 Profiles · Diff A/B · `.uac.json` Team Packs · Zero-Dep CLI · 4 languages · offline PWA
 
 [![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Universal-AI-Commands/)
 [![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Universal-AI-Commands)
