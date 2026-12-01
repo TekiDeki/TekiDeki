@@ -1423,24 +1423,24 @@
       "glyph": "/AI",
       "tag": {
         "key": "commands.tag",
-        "text": "1,034 AI commands, Prompt Optimizer, Linter (0-100), Fuzzy Search, SDK/MCP Export & CLI, offline in one file."
+        "text": "1,060 AI commands (102 native flags), native MCP Server, MV3 Browser Extension, 5-Target Matrix & CLI."
       },
       "desc": {
         "key": "commands.desc",
-        "text": "Universal AI prompt studio with 1,034 commands across 30 domains and 76 verified native platform flags. Includes Prompt Optimizer, Live Linter (0-100), Fuzzy Search, Prompt History, Workspaces, 5 Compilers + SDK/MCP Code Export (cURL/Python/TS/MCP), Print/PDF Cheatsheet, 14 Workflows, 12 Profiles across 8 AI Config formats (AGENTS.md, CLAUDE.md, GEMINI.md, .windsurfrules, .cursorrules, Copilot), Diff A/B, Team Packs & zero-dep CLI."
+        "text": "Offline AI prompt studio & ecosystem with 1,060 commands across 30 domains and 102 verified native flags (Codex CLI, Gemini CLI, Claude Code, Windsurf, Cline, Cursor, Midjourney v7, FLUX, Veo/Sora/Kling, APIs). Includes Zero-Dep MCP Server (uac-mcp), MV3 Browser Extension (Alt+K), live {{variables}}, 5-Target Matrix, Role Quick-Start, Optimizer, Linter (0-100), Fuzzy Search, SDK/MCP Export & 8 AI Configs."
       },
       "features": [
         {
           "key": "commands.f1",
-          "text": "1,034 commands"
+          "text": "1,060 commands (102 native)"
         },
         {
           "key": "commands.f2",
-          "text": "SDK/MCP + Optimizer + CLI"
+          "text": "MCP Server + MV3 Extension"
         },
         {
           "key": "commands.f3",
-          "text": "8 AI Configs + 14 Workflows"
+          "text": "Live {{vars}} + 5-Target Matrix"
         },
         {
           "key": "commands.f4",
@@ -1449,7 +1449,7 @@
       ],
       "size": {
         "key": "commands.badge",
-        "text": "v1.7.0"
+        "text": "v2.0.0"
       }
     }
   ]
