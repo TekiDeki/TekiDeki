@@ -1423,11 +1423,11 @@
       "glyph": "/AI",
       "tag": {
         "key": "commands.tag",
-        "text": "1,034 AI commands, Prompt Optimizer, Linter (0-100), API cURL & CLI, offline in one file."
+        "text": "1,034 AI commands, Prompt Optimizer, Linter (0-100), Fuzzy Search, SDK/MCP Export & CLI, offline in one file."
       },
       "desc": {
         "key": "commands.desc",
-        "text": "Universal AI prompt studio with 1,034 commands across 30 domains and 76 verified native platform flags (Midjourney, Stable Diffusion/FLUX, ChatGPT, Claude Code, Cursor, Aider, Suno, Runway, APIs). Includes Prompt Optimizer (reverse-engineer & upgrade), Live Linter (0-100 + fixes), Workspaces, 5 Compilers + API cURL (OpenAI/Anthropic/Gemini), 14 Workflows, 12 Profiles (AGENTS.md, CLAUDE.md, .cursorrules, Copilot), Diff A/B, Team Packs & zero-dep CLI."
+        "text": "Universal AI prompt studio with 1,034 commands across 30 domains and 76 verified native platform flags. Includes Prompt Optimizer, Live Linter (0-100), Fuzzy Search, Prompt History, Workspaces, 5 Compilers + SDK/MCP Code Export (cURL/Python/TS/MCP), Print/PDF Cheatsheet, 14 Workflows, 12 Profiles across 8 AI Config formats (AGENTS.md, CLAUDE.md, GEMINI.md, .windsurfrules, .cursorrules, Copilot), Diff A/B, Team Packs & zero-dep CLI."
       },
       "features": [
         {
@@ -1436,11 +1436,11 @@
         },
         {
           "key": "commands.f2",
-          "text": "Optimizer + Linter + CLI"
+          "text": "SDK/MCP + Optimizer + CLI"
         },
         {
           "key": "commands.f3",
-          "text": "14 Workflows + 12 Profiles"
+          "text": "8 AI Configs + 14 Workflows"
         },
         {
           "key": "commands.f4",
@@ -1449,7 +1449,7 @@
       ],
       "size": {
         "key": "commands.badge",
-        "text": "v1.6.0"
+        "text": "v1.7.0"
       }
     }
   ]
