@@ -1423,11 +1423,11 @@
       "glyph": "/AI",
       "tag": {
         "key": "commands.tag",
-        "text": "1,034 AI commands, 5 Compilers, 14 Workflows, 12 System Profiles & Prompt Diff A/B, offline in one file."
+        "text": "1,034 AI commands, Prompt Linter (0-100), Workspaces, 5 Compilers, 14 Workflows & CLI, offline in one file."
       },
       "desc": {
         "key": "commands.desc",
-        "text": "Universal workbench of 1,034 standardized AI commands across 30 domains and 76 verified native platform flags (Midjourney, Stable Diffusion/FLUX, ChatGPT, Claude Code, Cursor, Aider, Suno, Runway, APIs). Includes Multi-Platform Compiler, Conflict Detector, 14 Workflow Chains, 12 System Profiles (AGENTS.md, CLAUDE.md, .cursorrules, Copilot), Prompt Diff A/B + Token Estimator, Team Packs (.uac.json) and 4 languages."
+        "text": "Universal AI prompt studio with 1,034 commands across 30 domains and 76 verified native platform flags (Midjourney, Stable Diffusion/FLUX, ChatGPT, Claude Code, Cursor, Aider, Suno, Runway, APIs). Includes Live Prompt Linter (0-100 + 1-click fixes), Project Workspaces, Multi-Platform Compiler, 14 Workflows, 12 System Profiles (AGENTS.md, CLAUDE.md, .cursorrules, Copilot), Diff A/B, Team Packs (.uac.json) & zero-dep CLI."
       },
       "features": [
         {
@@ -1436,11 +1436,11 @@
         },
         {
           "key": "commands.f2",
-          "text": "14 Workflows"
+          "text": "Linter 0-100 + CLI"
         },
         {
           "key": "commands.f3",
-          "text": "12 Profiles + Diff"
+          "text": "14 Workflows + 12 Profiles"
         },
         {
           "key": "commands.f4",
@@ -1449,7 +1449,7 @@
       ],
       "size": {
         "key": "commands.badge",
-        "text": "v1.4.0"
+        "text": "v1.5.0"
       }
     }
   ]

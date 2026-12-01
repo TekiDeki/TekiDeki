@@ -490,11 +490,11 @@ Nine games · four languages · streak and record · no upload · light and dark
 
 ### /AI [Universal AI Commands](https://github.com/TekiDeki/Universal-AI-Commands)
 
-**1,034 AI commands, 5 Compilers, 14 Workflow Chains, 12 System Profiles & Prompt Diff A/B, offline in one file (`v1.4.0`).**
+**1,034 AI commands, Live Prompt Linter (0-100), Workspaces, 5 Compilers, 14 Workflows & zero-dep CLI (`v1.5.0`).**
 
-Universal AI prompt & command workbench with 1,034 standardized commands across 30 domains and 139 categories, strictly separated from 76 verified native platform commands and API flags for Midjourney v6/v7, Stable Diffusion/FLUX/ComfyUI, ChatGPT, Claude Code, Aider, Cursor, GitHub Copilot, OpenAI/Anthropic/Gemini APIs, Suno, Udio, ElevenLabs, Runway and Perplexity. Includes a Multi-Platform Prompt Compiler, Conflict Detector & Synergy Engine, 14 Multi-Step Workflow Chains with `{{variables}}`, 12 System Prompt Profiles with 1-click export (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`, ChatGPT Custom Instructions, API JSON), Prompt Diff A/B + Token/Limit Estimator, Team Packs (`.uac.json` & `#pack=...`), `Ctrl+K` Command Palette, zero-server shareable links, and JSON/CSV/Markdown export.
+Universal AI prompt studio with 1,034 standardized commands across 30 domains and 139 categories, strictly separated from 76 verified native platform commands and API flags (Midjourney v6/v7, Stable Diffusion/FLUX/ComfyUI, ChatGPT, Claude Code, Aider, Cursor, GitHub Copilot, OpenAI/Anthropic/Gemini APIs, Suno, Udio, ElevenLabs, Runway, Perplexity). Includes a Live Prompt Quality Linter (0-100 + 1-click fixes), Project Workspaces Switcher, Multi-Platform Compiler, Conflict Detector & Synergy Engine, 14 Workflow Chains, 12 System Profiles (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Copilot, ChatGPT, API JSON), Prompt Diff A/B + Token Estimator, Team Packs (`.uac.json` & `#pack=...`), `Ctrl+K` Command Palette, and a zero-dependency Node.js CLI (`scripts/uac.mjs`).
 
-1,034 unique commands · 30 domains · 76 verified native flags · 5 Compilers · 14 Workflows · 12 Profiles (`AGENTS.md` / `CLAUDE.md` / `.cursorrules` / Copilot) · Prompt Diff A/B · `.uac.json` Team Packs · 4 languages (EN, RO, SR Latin, SR Cyrillic) · offline PWA · zero external dependencies
+1,034 unique commands · 30 domains · 76 verified native flags · Live Linter 0-100 · Workspaces · 5 Compilers · 14 Workflows · 12 Profiles · Diff A/B · `.uac.json` Team Packs · Zero-Dep CLI · 4 languages · offline PWA
 
 [![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Universal-AI-Commands/)
 [![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Universal-AI-Commands)
