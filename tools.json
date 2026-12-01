@@ -1423,24 +1423,24 @@
       "glyph": "/AI",
       "tag": {
         "key": "commands.tag",
-        "text": "1,012 AI commands across 30 domains, offline in one file."
+        "text": "1,034 AI commands, Multi-Platform Compiler & 14 Workflow Chains, offline in one file."
       },
       "desc": {
         "key": "commands.desc",
-        "text": "Universal encyclopedia of 1,012 standardized AI commands across 30 domains, strictly separated from 54 verified native platform commands for Midjourney, Stable Diffusion, ChatGPT, Claude, Cursor, Suno and Runway. Includes Prompt Builder, comparison matrix, duplicate validator and JSON/CSV/Markdown export."
+        "text": "Universal workbench of 1,034 standardized AI commands across 30 domains, strictly separated from 76 verified native platform commands (Midjourney, Stable Diffusion/FLUX, ChatGPT, Claude Code, Cursor, Aider, Suno, Runway, APIs). Includes Multi-Platform Compiler, Conflict Detector, AI Config Exporter (CLAUDE.md, .cursorrules), 14 Workflow Chains, Ctrl+K palette and JSON/CSV/Markdown export."
       },
       "features": [
         {
           "key": "commands.f1",
-          "text": "1,012 commands"
+          "text": "1,034 commands"
         },
         {
           "key": "commands.f2",
-          "text": "30 domains"
+          "text": "5 Compilers"
         },
         {
           "key": "commands.f3",
-          "text": "Prompt Builder"
+          "text": "14 Workflows"
         },
         {
           "key": "commands.f4",
@@ -1449,7 +1449,7 @@
       ],
       "size": {
         "key": "commands.badge",
-        "text": "30 domains"
+        "text": "v1.3.0"
       }
     }
   ]

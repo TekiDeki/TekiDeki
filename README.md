@@ -490,11 +490,11 @@ Nine games · four languages · streak and record · no upload · light and dark
 
 ### /AI [Universal AI Commands](https://github.com/TekiDeki/Universal-AI-Commands)
 
-**1,012 AI commands across 30 domains, offline in one file.**
+**1,034 AI commands, Multi-Platform Compiler & 14 Workflow Chains, offline in one file (`v1.3.0`).**
 
-Universal encyclopedia of 1,012 standardized AI commands across 30 domains and 136 categories, strictly separated from 54 verified native platform commands and parameters for Midjourney, Stable Diffusion, ChatGPT, Claude, Cursor, GitHub Copilot, Suno, Udio, ElevenLabs, Runway and Perplexity. Includes an interactive Prompt Builder, side-by-side comparison matrix, live duplicate validator, custom commands, favorites and JSON/CSV/Markdown export.
+Universal AI prompt & command workbench with 1,034 standardized commands across 30 domains and 139 categories, strictly separated from 76 verified native platform commands and API flags for Midjourney v6/v7, Stable Diffusion/FLUX/ComfyUI, ChatGPT, Claude Code, Aider, Cursor, GitHub Copilot, OpenAI/Anthropic/Gemini APIs, Suno, Udio, ElevenLabs, Runway and Perplexity. Includes a Multi-Platform Prompt Compiler, Conflict Detector & Synergy Engine, Executable AI Config Exporter (`CLAUDE.md`, `.cursorrules`, ChatGPT Custom Instructions, API JSON), 14 Multi-Step Workflow Chains with `{{variables}}`, `Ctrl+K` Command Palette, zero-server shareable links (`#cmd=`, `#build=`, `#wf=`), and JSON/CSV/Markdown export.
 
-1,012 unique commands · 30 domains · 54 verified native platform commands · Prompt Builder · 4 languages (EN, RO, SR Latin, SR Cyrillic) · offline PWA · zero external dependencies
+1,034 unique commands · 30 domains · 76 verified native flags · 5 Compilers · 14 Workflow Chains · CLAUDE.md/.cursorrules export · 4 languages (EN, RO, SR Latin, SR Cyrillic) · offline PWA · zero external dependencies
 
 [![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Universal-AI-Commands/)
 [![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Universal-AI-Commands)
