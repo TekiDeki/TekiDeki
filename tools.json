@@ -1454,6 +1454,33 @@
       "size": {
         "text": "13 KB"
       }
+    },
+    {
+      "slug": "pdv-rs",
+      "name": "PDV Calculator RS 2026",
+      "url": "https://tekideki.github.io/PDV-Calculator-RS/",
+      "repo": "https://github.com/TekiDeki/PDV-Calculator-RS",
+      "path": "/pdv-rs",
+      "tags": ["finance", "rs"],
+      "hue": "#22c55e",
+      "glyph": "🧾",
+      "tag": {
+        "key": "pdv-rs.tag",
+        "text": "VAT calculator Serbia 2026."
+      },
+      "desc": {
+        "key": "pdv-rs.desc",
+        "text": "VAT 20% and 10%. Excl. → Incl. VAT, Incl. → Excl. VAT. 2026 coefficients (RS). Single file, offline, no server."
+      },
+      "features": [
+        {"text": "Excl. → Incl. VAT"},
+        {"key": "pdv-rs.f2", "text": "Incl. → Excl. VAT"},
+        {"key": "pdv-rs.f3", "text": "Rate 20% / 10%"},
+        {"text": "offline, single file"}
+      ],
+      "size": {
+        "text": "14 KB"
+      }
     }
   ]
 }
