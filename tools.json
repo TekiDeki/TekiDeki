@@ -1481,6 +1481,33 @@
       "size": {
         "text": "14 KB"
       }
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder",
+      "url": "https://tekideki.github.io/JWT-Decoder/",
+      "repo": "https://github.com/TekiDeki/JWT-Decoder",
+      "path": "/jwt",
+      "tags": ["dev"],
+      "hue": "#38bdf8",
+      "glyph": "🔑",
+      "tag": {
+        "key": "jwt-decoder.tag",
+        "text": "JWT Decoder 2026."
+      },
+      "desc": {
+        "key": "jwt-decoder.desc",
+        "text": "Decode and inspect JSON Web Tokens locally, without upload. Header, payload and signature. Single file, offline, no server."
+      },
+      "features": [
+        {"text": "Header + Payload"},
+        {"key": "jwt-decoder.f2", "text": "Raw signature"},
+        {"key": "jwt-decoder.f3", "text": "Structure verification"},
+        {"text": "offline, single file"}
+      ],
+      "size": {
+        "text": "13 KB"
+      }
     }
   ]
 }
