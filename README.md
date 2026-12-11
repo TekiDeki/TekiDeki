@@ -275,6 +275,22 @@ Millimetre guides · six photos per 10 x 15 sheet · 300 dpi print and PNG · ho
 [![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Photo-Sheet)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Photo-Sheet/blob/main/LICENSE)
 
+<br>
+
+### ✂️ [Video Trimmer](https://github.com/TekiDeki/Video-Trim)
+
+**The clip never leaves the device.**
+
+Pick the start and the end on a timeline, drop the sound if you want, and save a smaller file. The page decodes and re-encodes the video with the browser's own engine, so nothing is uploaded and no account is asked for. Unplug the network after the page loads and it still works.
+
+Timeline trimming · WebM / MP4 · PNG frame · no upload · 4 languages · works offline
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Video-Trim/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Video-Trim)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Video-Trim/blob/main/LICENSE)
+
+<br>
+
 ### 🌍 [Meeting Planner](https://github.com/TekiDeki/Meeting-Planner)
 
 **The hour that works for every city in the room.**
@@ -352,7 +368,11 @@ Fill the form and watch the page fill with you: a classic one column CV, two col
 A4 / Letter · classic, two columns, banner · real text, ATS readable · photo optional · JSON copy · 4 languages · offline PWA
 
 [![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/CV-Builder/)
-[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/CV-Builder)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/CV-Builder)]
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/CV-Builder/blob/main/LICENSE)
+
+<br>
+
 ### 📸 [PDF to Images](https://github.com/TekiDeki/PDF-to-Images)
 
 **Every page as a JPG or PNG, made inside the tab.**
@@ -395,7 +415,17 @@ Daily round · explanation and source on every answer · challenge link · strea
 
 <br>
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/CV-Builder/blob/main/LICENSE)
+### 🖼️ [Icon-Desk](https://github.com/TekiDeki/Icon-Desk)
+
+**Favicons and app icons, without uploading your image.**
+
+Start from a PNG, JPG or WebP, or type a one to three character monogram, then set the square crop, zoom, padding, corner radius and background. The previews are shown at the sizes that actually matter - 16, 32, 48, 180, 192 and 512 pixels, plus a real browser-tab strip - with actual-size, checkerboard, light and dark views, because a detail that survives a large preview can disappear at 16 pixels. One click builds a nine-file pack on your device: a multi-size ICO, six PNG icons, a web manifest and an HTML snippet. The ZIP is written byte-identically for identical output, so it can be checked with a hash.
+
+Nine-file pack · ICO with 16/32/48 entries · image or monogram · transparent or coloured background · actual-size previews · four languages · offline PWA · no upload, no account, no watermark
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Icon-Desk/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Icon-Desk)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Icon-Desk/blob/main/LICENSE)
 
 <br>
 
@@ -413,6 +443,62 @@ Latency, jitter, loss and uptime - outage detection with durations - live timeli
 
 <br>
 
+### 📊 [CSV-Desk](https://github.com/TekiDeki/CSV-Desk)
+
+**Open, clean, export. The file never leaves the tab.**
+
+A local CSV, TSV and TXT editor and cleaner. The delimiter is detected on the spot, cells are editable, columns can be renamed, reordered or hidden, and the cleanup pass trims whitespace, drops empty and duplicate rows with twenty steps of undo. Every value stays text, so a leading zero survives the round trip.
+
+CSV, TSV and JSON · delimiter detection · cleanup with undo · 4 languages · offline PWA
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/CSV-Desk/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/CSV-Desk)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/CSV-Desk/blob/main/LICENSE)
+
+<br>
+
+### #️⃣ [Hash-Desk](https://github.com/TekiDeki/Hash-Desk)
+
+**A checksum you can trust, made in the tab.**
+
+Drop files or paste text and read MD5 and SHA-256 without sending anything anywhere: each file is read once and hashed in a Web Worker. Type the expected hash and see at once whether it matches, then export a standard checksums.txt manifest for the whole batch. Up to 128 MiB per file, no upload, no account.
+
+MD5 and SHA-256 · expected-hash check · checksums.txt manifest · multi-file drag and drop · 4 languages · offline PWA
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Hash-Desk/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Hash-Desk)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Hash-Desk/blob/main/LICENSE)
+
+<br>
+
+### 🎮 [Games](https://github.com/TekiDeki/Games)
+
+**Small browser games, one HTML file each.**
+
+Nine word and logic games on their own host: Guess the word, Word pairs, Word scramble, Word of the day, Odd one out, Word search, Word from definition, Type fast and Translation pairs. Every game is one HTML file that runs entirely in the browser, speaks English, Romanian, Serbian Latin and Serbian Cyrillic, and keeps its streak and record on the device. No account, no ads, no analytics.
+
+Nine games · four languages · streak and record · no upload · light and dark
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://games.freehtml.dev/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Games)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Games/blob/main/LICENSE)
+
+<br>
+
+
+<br>
+
+### /AI [Universal AI Commands](https://github.com/TekiDeki/Universal-AI-Commands)
+
+**1,060 AI commands (102 verified native flags), native MCP Server, offline MV3 Browser Extension, Prompt Builder v2 & CLI (`v2.0.0`).**
+
+Universal AI prompt studio & developer ecosystem with 1,060 standardized commands across 30 domains and 142 categories, strictly separated from 102 verified native platform commands and API flags (OpenAI Codex CLI, Google Gemini CLI, Claude Code, Windsurf, Cline/Roo Code, Cursor, Aider, Midjourney v7, Stable Diffusion/FLUX/ComfyUI, Veo/Sora/Kling/Runway, Suno/Udio, OpenAI/Anthropic/Gemini APIs). Includes a Zero-Dependency Native MCP Server (`uac-mcp`), Offline Manifest V3 Browser Extension (`Alt+K` inside ChatGPT/Claude/Gemini/Perplexity/Suno/Midjourney), Prompt Builder v2 (live `{{variables}}`, 5-Target Side-by-Side Matrix, 5 Role Quick-Start presets), Prompt Optimizer, Live Linter (0-100), Fuzzy Search, Local Prompt History, SDK/MCP Code Export (`cURL`/`Python`/`TS`/`MCP`), 8 AI Config formats (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.windsurfrules`, `.cursorrules`, Copilot, ChatGPT, API JSON), 14 Workflows, 12 System Profiles, Print/PDF Cheatsheet, and zero-dep CLI (`uac`).
+
+1,060 unique commands · 102 verified native flags · Native MCP Server · MV3 Browser Extension · Live `{{vars}}` & 5-Target Matrix · Optimizer + Linter · Fuzzy Search · SDK/MCP Export · 8 AI Configs · Zero-Dep CLI · 4 languages · offline PWA
+
+[![Live demo](https://img.shields.io/badge/live-demo-success?style=flat-square&logo=githubpages&logoColor=white)](https://tekideki.github.io/Universal-AI-Commands/)
+[![Repo](https://img.shields.io/badge/repo-source-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TekiDeki/Universal-AI-Commands)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/TekiDeki/Universal-AI-Commands/blob/main/LICENSE)
 ---
 
 ## 🧠 How I build
@@ -471,6 +557,7 @@ if a short link (`/convert`, `/money`) is missing from `site/_redirects`.
 | 🎨 Palette Studio | **[tekideki.github.io/Palette-Studio](https://tekideki.github.io/Palette-Studio/)** |
 | 📅 Cycle Calendar | **[tekideki.github.io/Cycle-Calendar](https://tekideki.github.io/Cycle-Calendar/)** |
 | 👤 Photo Sheet | **[tekideki.github.io/Photo-Sheet](https://tekideki.github.io/Photo-Sheet/)** |
+| ✂️ Video Trimmer | **[tekideki.github.io/Video-Trim](https://tekideki.github.io/Video-Trim/)** |
 | 🌍 Meeting Planner | **[tekideki.github.io/Meeting-Planner](https://tekideki.github.io/Meeting-Planner/)** |
 | 📄 PDF Desk | **[tekideki.github.io/PDF-Desk](https://tekideki.github.io/PDF-Desk/)** |
 | 🖋️ Sign PDF | **[tekideki.github.io/Sign-PDF](https://tekideki.github.io/Sign-PDF/)** |
@@ -480,7 +567,12 @@ if a short link (`/convert`, `/money`) is missing from `site/_redirects`.
 | 📸 PDF to Images | **[tekideki.github.io/PDF-to-Images](https://tekideki.github.io/PDF-to-Images/)** |
 | 💬 Subtitle Cleaner | **[tekideki.github.io/Subtitle-Cleaner](https://tekideki.github.io/Subtitle-Cleaner/)** |
 | 🃏 Quiz-Deck | **[tekideki.github.io/Quiz-Deck](https://tekideki.github.io/Quiz-Deck/)** |
+| 🖼️ Icon-Desk | **[tekideki.github.io/Icon-Desk](https://tekideki.github.io/Icon-Desk/)** |
 | 📡 Internet Stability Test | **[tekideki.github.io/Internet-Stability-Test](https://tekideki.github.io/Internet-Stability-Test/)** |
+| 📊 CSV-Desk | **[tekideki.github.io/CSV-Desk](https://tekideki.github.io/CSV-Desk/)** |
+| #️⃣ Hash-Desk | **[tekideki.github.io/Hash-Desk](https://tekideki.github.io/Hash-Desk/)** |
+| 🎮 Games | **[games.freehtml.dev](https://games.freehtml.dev/)** |
+| /AI Universal AI Commands | **[tekideki.github.io/Universal-AI-Commands](https://tekideki.github.io/Universal-AI-Commands/)** |
 
 **Personal site:** [freeHTML.dev](https://freehtml.dev/)
 
