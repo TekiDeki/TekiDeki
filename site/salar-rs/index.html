@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salariu Brut-Neto RS 2026</title>
+<meta name="description" content="Calculator salariu brut-neto Serbia 2026. Contribuții angajat și angajator, impozit 10%, cost total angajator. Single-file, offline, fără server.">
+<meta name="theme-color" content="#0f172a">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --border: #334155;
+  }
+  html { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 1.1rem; margin: 0; letter-spacing: 0.05em; }
+  .tag { font-size: 0.75rem; padding: 0.15rem 0.5rem; background: #0ea5e9; color: #fff; border-radius: 999px; }
+  main { flex: 1; padding: 1.5rem; max-width: 900px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .card h2 { font-size: 0.95rem; margin: 0 0 1rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+  .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .input-group { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 200px; }
+  label { font-size: 0.85rem; color: var(--muted); }
+  input[type="number"], input[type="text"] { padding: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+  button {
+    background: var(--accent); color: #000; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .result-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 1rem; }
+  @media (min-width: 640px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+  .result-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .result-card .label { font-size: 0.8rem; color: var(--muted); }
+  .result-card .value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+  .result-card .value.ok { color: var(--ok); }
+  .result-card .value.bad { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.75rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-right: 0.3rem; }
+  .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); }
+  .badge-bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .hidden { display: none !important; }
+  .meta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .meta-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.8rem; color: var(--muted); }
+  .meta-item b { color: var(--text); }
+  .lang-bar { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .lang-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+  #status { margin-top: 0.75rem; font-size: 0.85rem; min-height: 1.2rem; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 0.5rem; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: auto;
+  }
+  .disclaimer { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Salariu Brut-Neto RS</h1>
+  <span class="tag">Single-file · Offline · Fără server</span>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2><span>Intrare</span> <span id="badge"></span></h2>
+      <div class="input-group">
+        <label>Salariu brut lunar (RSD)</label>
+        <input type="number" id="gross" placeholder="100000" value="100000">
+      </div>
+      <div class="row" style="margin-top: 1rem;">
+        <button id="btn-calc" disabled>Calculatează</button>
+        <button class="button secondary" id="btn-clear">Șterge</button>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Rezultat</span></h2>
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="label">Salariu net</div>
+          <div class="value ok" id="net">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Cost total angajator</div>
+          <div class="value bad" id="employer-cost">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Contribuții angajat</div>
+          <div class="value bad" id="emp-contrib">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Impozit salar (10%)</div>
+          <div class="value bad" id="tax">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Contribuții angajator</div>
+          <div class="value bad" id="empl-contrib">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Total de loin</div>
+          <div class="value bad" id="total-deductions">0 RSD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2><span>Dețeara detaliată</span></h2>
+      <table>
+        <thead>
+          <tr><th>Poziție</th><th class="num">RSD</th><th class="num">%</th></tr>
+        </thead>
+        <tbody id="details-body">
+          <tr><td>Salariu brut</td><td class="num" id="d-gross">0</td><td class="num">100</td></tr>
+          <tr><td>PIO angajat (14%)</td><td class="num" id="d-pio">0</td><td class="num">14.00</td></tr>
+          <tr><td>Asigurare sănătate angajat (5.15%)</td><td class="num" id="d-health">0</td><td class="num">5.15</td></tr>
+          <tr><td>Somaj angajat (0.75%)</td><td class="num" id="d-unemp">0</td><td class="num">0.75</td></tr>
+          <tr><td>Total contribuții angajat (19.9%)</td><td class="num" id="d-total-emp">0</td><td class="num">19.90</td></tr>
+          <tr><td>Suma neimpozabilă (2026)</td><td class="num" id="d-allowance">-34.221</td><td class="num">—</td></tr>
+          <tr><td>Baza impozabilă</td><td class="num" id="d-tax-base">0</td><td class="num">—</td></tr>
+          <tr><td>Impozit salar (10%)</td><td class="num" id="d-tax">0</td><td class="num">10.00</td></tr>
+          <tr><td><strong>Salariu NET</strong></td><td class="num" id="d-net">0</td><td class="num">—</td></tr>
+          <tr><td>PIO angajator (10%)</td><td class="num" id="d-empl-pio">0</td><td class="num">10.00</td></tr>
+          <tr><td>Sănătate angajator (5.15%)</td><td class="num" id="d-empl-health">0</td><td class="num">5.15</td></tr>
+          <tr><td><strong>Cost total angajator</strong></td><td class="num" id="d-employer-cost">0</td><td class="num">115.15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Salariu Brut-Neto RS &nbsp;·&nbsp; Single-file HTML/JS, fără dependențe, fără server, fără telemetrie, fără cookie-uri &nbsp;·&nbsp;
+  <a href="https://paypal.me/TekiDeki" style="color: var(--accent);">paypal.me/TekiDeki</a>
+  <div class="disclaimer">Coeficienți 2026 (RS): contribuții angajat 19,9% (PIO 14%, sănătate 5,15%, somaj 0,75%), impozit 10% pe baza minus suma neimpozabilă de 34.221 RSD, contribuții angajator 15,15% (PIO 10%, sănătate 5,15%). Bază contribuții: 51.297 – 732.828 RSD. Verifică coeficienții curenti înainte de orice calcul oficial.</div>
+</footer>
+
+<script>
+const F = {
+  ro: {
+    enter: 'Intrare', result: 'Rezultat', detail: 'Dețeara detaliată',
+    gross: 'Salariu brut lunar (RSD)', calc: 'Calculatează', clear: 'Șterge',
+    net: 'Salariu net', employerCost: 'Cost total angajator',
+    empContrib: 'Contribuții angajat', tax: 'Impozit salar (10%)',
+    emplContrib: 'Contribuții angajator', totalDeductions: 'Total de loin',
+    grossLabel: 'Salariu brut', pio: 'PIO angajat (14%)', health: 'Asigurare sănătate angajat (5.15%)',
+    unemp: 'Somaj angajat (0.75%)', totalEmp: 'Total contribuții angajat (19.9%)',
+    allowance: 'Suma neimpozabilă (2026)', taxBase: 'Baza impozabilă',
+    taxLabel: 'Impozit salar (10%)', netLabel: 'Salariu NET',
+    emplPio: 'PIO angajator (10%)', emplHealth: 'Sănătate angajator (5.15%)',
+    employerCostLabel: 'Cost total angajator'
+  },
+  en: {
+    enter: 'Input', result: 'Result', detail: 'Detailed breakdown',
+    gross: 'Monthly gross salary (RSD)', calc: 'Calculate', clear: 'Clear',
+    net: 'Net salary', employerCost: 'Total employer cost',
+    empContrib: 'Employee contributions', tax: 'Salary tax (10%)',
+    emplContrib: 'Employer contributions', totalDeductions: 'Total deductions',
+    grossLabel: 'Gross salary', pio: 'Pension employee (14%)', health: 'Health employee (5.15%)',
+    unemp: 'Unemployment employee (0.75%)', totalEmp: 'Total employee contributions (19.9%)',
+    allowance: 'Non-taxable amount (2026)', taxBase: 'Taxable base',
+    taxLabel: 'Salary tax (10%)', netLabel: 'NET Salary',
+    emplPio: 'Pension employer (10%)', emplHealth: 'Health employer (5.15%)',
+    employerCostLabel: 'Total employer cost'
+  }
+};
+let LANG = 'ro';
+
+const el = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ro-RO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+function calc() {
+  const gross = parseFloat(el('gross').value) || 0;
+  if (!gross) return;
+
+  const MIN_BASE = 51297;
+  const MAX_BASE = 732820;
+  const ALLOWANCE = 34221;
+  const EMP_TOTAL = 0.199;
+  const EMPL_TOTAL = 0.1515;
+  const TAX_RATE = 0.10;
+
+  const base = Math.min(Math.max(gross, MIN_BASE), MAX_BASE);
+  const empContrib = base * EMP_TOTAL;
+  const pioEmp = base * 0.14;
+  const healthEmp = base * 0.0515;
+  const unempEmp = base * 0.0075;
+
+  const taxBase = Math.max(0, gross - ALLOWANCE);
+  const tax = taxBase * TAX_RATE;
+
+  const net = gross - empContrib - tax;
+  const emplContrib = base * EMPL_TOTAL;
+  const emplPio = base * 0.10;
+  const emplHealth = base * 0.0515;
+  const employerCost = gross + emplContrib;
+  const totalDeductions = empContrib + tax;
+
+  el('net').textContent = fmt(net) + ' RSD';
+  el('employer-cost').textContent = fmt(employerCost) + ' RSD';
+  el('emp-contrib').textContent = fmt(empContrib) + ' RSD';
+  el('tax').textContent = fmt(tax) + ' RSD';
+  el('empl-contrib').textContent = fmt(emplContrib) + ' RSD';
+  el('total-deductions').textContent = fmt(totalDeductions) + ' RSD';
+
+  el('d-gross').textContent = fmt(gross);
+  el('d-pio').textContent = fmt(pioEmp);
+  el('d-health').textContent = fmt(healthEmp);
+  el('d-unemp').textContent = fmt(unempEmp);
+  el('d-total-emp').textContent = fmt(empContrib);
+  el('d-allowance').textContent = '-' + fmt(ALLOWANCE);
+  el('d-tax-base').textContent = fmt(taxBase);
+  el('d-tax').textContent = fmt(tax);
+  el('d-net').textContent = fmt(net);
+  el('d-empl-pio').textContent = fmt(emplPio);
+  el('d-empl-health').textContent = fmt(emplHealth);
+  el('d-employer-cost').textContent = fmt(employerCost);
+}
+
+function clearForm() {
+  el('gross').value = '';
+  el('net').textContent = '0 RSD';
+  el('employer-cost').textContent = '0 RSD';
+  el('emp-contrib').textContent = '0 RSD';
+  el('tax').textContent = '0 RSD';
+  el('empl-contrib').textContent = '0 RSD';
+  el('total-deductions').textContent = '0 RSD';
+  el('d-gross').textContent = '0';
+  el('d-pio').textContent = '0';
+  el('d-health').textContent = '0';
+  el('d-unemp').textContent = '0';
+  el('d-total-emp').textContent = '0';
+  el('d-tax-base').textContent = '0';
+  el('d-tax').textContent = '0';
+  el('d-net').textContent = '0';
+  el('d-empl-pio').textContent = '0';
+  el('d-empl-health').textContent = '0';
+  el('d-employer-cost').textContent = '0';
+}
+
+function setLang(lang) {
+  LANG = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const t = F[lang];
+  el('badge').textContent = '';
+  // headers
+  document.querySelectorAll('h2 > span:first-child').forEach((h, i) => {
+    const keys = ['enter','result','detail'];
+    if (keys[i]) h.textContent = t[keys[i]];
+  });
+  el('gross').placeholder = t.gross.replace(' (RSD)', '');
+  el('btn-calc').textContent = t.calc;
+  el('btn-clear').textContent = t.clear;
+  document.getElementById('net').previousElementSibling.textContent = t.net;
+  document.getElementById('employer-cost').previousElementSibling.textContent = t.employerCost;
+  document.getElementById('emp-contrib').previousElementSibling.textContent = t.empContrib;
+  document.getElementById('tax').previousElementSibling.textContent = t.tax;
+  document.getElementById('empl-contrib').previousElementSibling.textContent = t.emplContrib;
+  document.getElementById('total-deductions').previousElementSibling.textContent = t.totalDeductions;
+  // table labels
+  const map = [
+    ['d-gross', 'grossLabel'], ['d-pio', 'pio'], ['d-health', 'health'], ['d-unemp', 'unemp'],
+    ['d-total-emp', 'totalEmp'], ['d-allowance', 'allowance'], ['d-tax-base', 'taxBase'],
+    ['d-tax', 'taxLabel'], ['d-net', 'netLabel'], ['d-empl-pio', 'emplPio'],
+    ['d-empl-health', 'emplHealth'], ['d-employer-cost', 'employerCostLabel']
+  ];
+  map.forEach(([id, key]) => {
+    const cell = document.querySelector(`#details-body #${id}`).previousElementSibling;
+    if (cell) cell.textContent = t[key];
+  });
+}
+
+el('gross').addEventListener('input', calc);
+el('btn-calc').addEventListener('click', calc);
+el('btn-clear').addEventListener('click', clearForm);
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.addEventListener('click', () => setLang(b.dataset.lang));
+});
+
+// init
+setLang('ro');
+calc();
+</script>
+</body>
+</html>

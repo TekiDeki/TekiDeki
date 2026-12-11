@@ -1410,6 +1410,34 @@
       "size": {
         "text": "24 KB"
       }
+    },
+    {
+      "slug": "salar-rs",
+      "name": "Salariu Brut-Neto RS 2026",
+      "url": "https://freehtml.dev/salar-rs/",
+      "repo": "https://github.com/TekiDeki/TekiDeki",
+      "path": "/salar-rs",
+      "tags": ["finance", "rs"],
+      "hue": "#22c55e",
+      "glyph": "💶",
+      "tag": {
+        "key": "salar-rs.tag",
+        "text": "Calculator brut-neto Serbia 2026."
+      },
+      "desc": {
+        "key": "salar-rs.desc",
+        "text": "Salariu net din brut, contribuții angajat și angajator, impozit 10%, cost total angajator. Coeficienți 2026 (RS). Single-file, offline, fără server."
+      },
+      "features": [
+        {"text": "Brut → Net"},
+        {"key": "salar-rs.f2", "text": "Cost total angajator"},
+        {"key": "salar-rs.f3", "text": "Contribuții 19,9% / 15,15%"},
+        {"key": "salar-rs.f4", "text": "Impozit 10%"},
+        {"text": "offline, single file"}
+      ],
+      "size": {
+        "text": "13 KB"
+      }
     }
   ]
 }
