@@ -1366,76 +1366,7 @@
         "key": "games.badge",
         "text": "4 languages"
       }
-    },
-    {
-      "slug": "promo-audit",
-      "name": "Promo-Package-Auditor",
-      "url": "https://freehtml.dev/promo-audit/",
-      "repo": "https://github.com/TekiDeki/TekiDeki",
-      "tags": [
-        "dev",
-        "promo"
-      ],
-      "hue": "#38bdf8",
-      "glyph": "\ud83d\udd0d",
-      "tag": {
-        "key": "promo-audit.tag",
-        "text": "Verify promo packages before upload."
-      },
-      "desc": {
-        "key": "promo-audit.desc",
-        "text": "Check promo deliverables locally: exact file list, size, SHA-256, captions.srt, title, category and video-specs. Drag and drop a folder, run the audit, export a TSV report. Single HTML file, offline, no upload."
-      },
-      "features": [
-        {
-          "text": "exact file list"
-        },
-        {
-          "key": "promo-audit.f2",
-          "text": "SHA-256 checksums"
-        },
-        {
-          "key": "promo-audit.f3",
-          "text": "SRT validation"
-        },
-        {
-          "key": "promo-audit.f4",
-          "text": "TSV report export"
-        },
-        {
-          "text": "offline, single file"
-        }
-      ],
-      "size": {
-        "text": "24 KB"
-      }
-    },
-    {
-      "slug": "salar-rs",
-      "name": "Salariu Brut-Neto RS 2026",
-      "url": "https://freehtml.dev/salar-rs/",
-      "repo": "https://github.com/TekiDeki/TekiDeki",
-      "tags": ["finance", "rs"],
-      "hue": "#22c55e",
-      "glyph": "💶",
-      "tag": {
-        "key": "salar-rs.tag",
-        "text": "Calculator brut-neto Serbia 2026."
-      },
-      "desc": {
-        "key": "salar-rs.desc",
-        "text": "Salariu net din brut, contribuții angajat și angajator, impozit 10%, cost total angajator. Coeficienți 2026 (RS). Single-file, offline, fără server."
-      },
-      "features": [
-        {"text": "Brut → Net"},
-        {"key": "salar-rs.f2", "text": "Cost total angajator"},
-        {"key": "salar-rs.f3", "text": "Contribuții 19,9% / 15,15%"},
-        {"key": "salar-rs.f4", "text": "Impozit 10%"},
-        {"text": "offline, single file"}
-      ],
-      "size": {
-        "text": "13 KB"
-      }
     }
+
   ]
 }
