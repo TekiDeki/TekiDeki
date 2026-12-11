@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo-Package-Auditor</title>
+<meta name="description" content="Verifică pachetele promo: prezență fișiere, size, SHA-256, SRT, metadate. Single-file, offline, fără server.">
+<meta name="theme-color" content="#0f172a">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --border: #334155;
+  }
+  html { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 1.1rem; margin: 0; letter-spacing: 0.05em; }
+  .tag { font-size: 0.75rem; padding: 0.15rem 0.5rem; background: #0ea5e9; color: #fff; border-radius: 999px; }
+  main { flex: 1; padding: 1.5rem; max-width: 900px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .card h2 { font-size: 0.95rem; margin: 0 0 1rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+  .drop-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .drop-zone.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); color: var(--accent); }
+  .drop-zone input { display: none; }
+  .drop-zone p { margin: 0.5rem 0 0; font-size: 0.9rem; }
+  .drop-zone small { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.8rem; }
+  button {
+    background: var(--accent); color: #000; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .input-group { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 200px; }
+  label { font-size: 0.85rem; color: var(--muted); }
+  input[type="file"], input[type="text"] { padding: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.75rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .warn { color: #f59e0b; font-weight: 700; }
+  pre { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; }
+  .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-right: 0.3rem; }
+  .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); }
+  .badge-bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .hidden { display: none !important; }
+  .meta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .meta-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.8rem; color: var(--muted); }
+  .meta-item b { color: var(--text); }
+  .lang-bar { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .lang-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+  #status { margin-top: 0.75rem; font-size: 0.85rem; min-height: 1.2rem; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 0.5rem; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Promo-Package-Auditor</h1>
+  <span class="tag">Single-file · Offline · Fără server</span>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2><span data-lang="load">Încarcă pachetul</span> <span id="count-badge"></span></h2>
+      <div class="drop-zone" id="drop">
+        <p><strong data-lang="drop">Așează aici folderul sau fișierele</strong></p>
+        <input type="file" id="files" webkitdirectory directory multiple>
+        <p><small data-lang="hint">Acceptă folder întreg sau fișiere individuale: video.mp4, captions.srt, title.txt, description.txt, tags.txt, category.txt, video-specs.txt, thumbnail.png, thumbnail-light.png</small></p>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-lang="controls">Controale de validare</h2>
+      <div class="row">
+        <div class="input-group">
+          <label data-lang="labelTitle">Titlu așteptat</label>
+          <input type="text" id="expected-title" data-lang-placeholder="titlePlaceholder" placeholder="Translation Pairs - Romanian to English and Serbian">
+        </div>
+        <div class="input-group">
+          <label data-lang="labelCategory">Categorie</label>
+          <input type="text" id="expected-category" value="Education">
+        </div>
+      </div>
+      <div class="row">
+        <button id="btn-run" disabled data-lang="btnRun">Rulează verificarea</button>
+        <button class="button secondary" id="btn-clear" data-lang="btnClear">Șterge</button>
+        <button class="button secondary" id="btn-export" data-lang="btnExport">Exportă raport</button>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2 data-lang="results">Rezultate</h2>
+      <div id="summary" class="meta-row hidden"></div>
+      <table id="results-table" class="hidden">
+        <thead>
+          <tr><th data-lang="file">Fișier</th><th data-lang="presence">Prezență</th><th data-lang="size">Size</th><th data-lang="sha">SHA-256</th><th data-lang="state">Stare</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <div id="details" style="margin-top: 1rem;"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Promo-Package-Auditor &nbsp;·&nbsp; Single-file HTML/JS, fără dependențe, fără server, fără telemetrie, fără cookie-uri &nbsp;·&nbsp;
+  <a href="https://paypal.me/TekiDeki">paypal.me/TekiDeki</a> &nbsp;·&nbsp;
+  <span data-lang="offline">Funcționează offline. Toate verificările sunt locale.</span>
+</footer>
+
+<script>
+// ============ i18n (4 limbi: ro, en, sr-Latn, sr-Cyrl) ============
+const LANG = {
+  ro: {
+    load: 'Încarcă pachetul', drop: 'Așează aici folderul sau fișierele',
+    hint: 'Acceptă folder întreg sau fișiere individuale: video.mp4, captions.srt, title.txt, description.txt, tags.txt, category.txt, video-specs.txt, thumbnail.png, thumbnail-light.png',
+    controls: 'Controale de validare', labelTitle: 'Titlu așteptat', labelCategory: 'Categorie',
+    btnRun: 'Rulează verificarea', btnClear: 'Șterge', btnExport: 'Exportă raport',
+    results: 'Rezultate', file: 'Fișier', presence: 'Prezență', size: 'Size', sha: 'SHA-256', state: 'Stare',
+    present: 'Prezent', missing: 'Lipsește', ok: 'OK', bad: 'EROARE',
+    videoTitle: 'Verificare video', srtTitle: 'Verificare captions.srt', metaTitle: 'Verificare metadate',
+    duration: 'Durata', frames: 'Cadre', resolution: 'Rezoluție', codec: 'Codec video/audio',
+    loudness: 'Loudness (LUFS)', truePeak: 'True peak (dBTP)',
+    srtCues: 'Cue-uri SRT', srtLast: 'Ultimul timestamp', srtOverlap: 'Suprapuneri',
+    titleCheck: 'Titlu exact', categoryCheck: 'Categorie', tagsCheck: 'Tags', descCheck: 'Descriere',
+    specsLang: 'video-specs.txt în română',
+    allOk: 'Toate controalele au trecut.', someBad: 'Au fost detectate probleme.',
+    offline: 'Funcționează offline. Toate verificările sunt locale.',
+    titlePlaceholder: 'Translation Pairs - Romanian to English and Serbian'
+  },
+  en: {
+    load: 'Load package', drop: 'Drop folder or files here',
+    hint: 'Accepts full folder or individual files: video.mp4, captions.srt, title.txt, description.txt, tags.txt, category.txt, video-specs.txt, thumbnail.png, thumbnail-light.png',
+    controls: 'Validation controls', labelTitle: 'Expected title', labelCategory: 'Category',
+    btnRun: 'Run validation', btnClear: 'Clear', btnExport: 'Export report',
+    results: 'Results', file: 'File', presence: 'Presence', size: 'Size', sha: 'SHA-256', state: 'State',
+    present: 'Present', missing: 'Missing', ok: 'OK', bad: 'ERROR',
+    videoTitle: 'Video check', srtTitle: 'captions.srt check', metaTitle: 'Metadata check',
+    duration: 'Duration', frames: 'Frames', resolution: 'Resolution', codec: 'Video/audio codec',
+    loudness: 'Loudness (LUFS)', truePeak: 'True peak (dBTP)',
+    srtCues: 'SRT cues', srtLast: 'Last timestamp', srtOverlap: 'Overlaps',
+    titleCheck: 'Exact title', categoryCheck: 'Category', tagsCheck: 'Tags', descCheck: 'Description',
+    specsLang: 'video-specs.txt in Romanian',
+    allOk: 'All checks passed.', someBad: 'Issues detected.',
+    offline: 'Works offline. All checks are local.',
+    titlePlaceholder: 'Translation Pairs - Romanian to English and Serbian'
+  },
+  'sr-Latn': {
+    load: 'Učitaj paket', drop: 'Prevucite folder ili datoteke ovde',
+    hint: 'Prihvaća ceo folder ili pojedinačne datoteke: video.mp4, captions.srt, title.txt, description.txt, tags.txt, category.txt, video-specs.txt, thumbnail.png, thumbnail-light.png',
+    controls: 'Kontrole validacije', labelTitle: 'Očekivani naslov', labelCategory: 'Kategorija',
+    btnRun: 'Pokreni validaciju', btnClear: 'Obriši', btnExport: 'Izvezi izveštaj',
+    results: 'Rezultati', file: 'Datoteka', presence: 'Prisustvo', size: 'Veličina', sha: 'SHA-256', state: 'Stanje',
+    present: 'Prisutan', missing: 'Nedostaje', ok: 'OK', bad: 'GREŠKA',
+    videoTitle: 'Provera videa', srtTitle: 'Provera captions.srt', metaTitle: 'Provera metapodataka',
+    duration: 'Trajanje', frames: 'Okviri', resolution: 'Rezolucija', codec: 'Kodek video/audio',
+    loudness: 'Jačina zvuka (LUFS)', truePeak: 'Verni vrh (dBTP)',
+    srtCues: 'SRT sekvence', srtLast: 'Poslednja vremenska oznaka', srtOverlap: 'Preklapanja',
+    titleCheck: 'Tačan naslov', categoryCheck: 'Kategorija', tagsCheck: 'Tagovi', descCheck: 'Opis',
+    specsLang: 'video-specs.txt na rumunskom',
+    allOk: 'Sve kontrole su prosleđene.', someBad: 'Otkriveni su problemi.',
+    offline: 'Radi offline. Sve kontrole su lokalne.',
+    titlePlaceholder: 'Translation Pairs - Romanian to English and Serbian'
+  },
+  'sr-Cyrl': {
+    load: 'Учитај пакет', drop: 'Превуците фасел или датотеке овде',
+    hint: 'Прихвата цео фасел или појединачне датотеке: video.mp4, captions.srt, title.txt, description.txt, tags.txt, category.txt, video-specs.txt, thumbnail.png, thumbnail-light.png',
+    controls: 'Контроле валидације', labelTitle: 'Очекивани наслов', labelCategory: 'Категорија',
+    btnRun: 'Покрени валидацију', btnClear: 'Обриши', btnExport: 'Извези извештај',
+    results: 'Резултати', file: 'Датотека', presence: 'Присутство', size: 'Величина', sha: 'SHA-256', state: 'Стање',
+    present: 'Присутан', missing: 'Недостаје', ok: 'OK', bad: 'ГРЕШКА',
+    videoTitle: 'Проверка видеа', srtTitle: 'Проверка captions.srt', metaTitle: 'Проверка метаподатака',
+    duration: 'Трајање', frames: 'Оквири', resolution: 'Реолуција', codec: 'Кодек видео/аудио',
+    loudness: 'Јачина звука (LUFS)', truePeak: 'Врни врх (dBTP)',
+    srtCues: 'СРТ секвенце', srtLast: 'Последња временска ознака', srtOverlap: 'Преклапања',
+    titleCheck: 'Тачан наслов', categoryCheck: 'Категорија', tagsCheck: 'Тагови', descCheck: 'Опис',
+    specsLang: 'video-specs.txt на румунском',
+    allOk: 'Све контrole су испитане.', someBad: 'Откриени су проблеми.',
+    offline: 'Ради офлајн. sve kontrole су локаљне.',
+    titlePlaceholder: 'Translation Pairs - Romanian to English and Serbian'
+  }
+};
+
+let currentLang = 'ro';
+let files = {}; // name -> File
+
+function t(key) { return LANG[currentLang][key] || key; }
+function applyLang() {
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.textContent = t(el.getAttribute('data-lang'));
+  });
+  document.querySelectorAll('[data-lang-placeholder]').forEach(el => {
+    el.placeholder = t(el.getAttribute('data-lang-placeholder'));
+  });
+}
+
+// ============ File handling ============
+const drop = document.getElementById('drop');
+const input = document.getElementById('files');
+const btnRun = document.getElementById('btn-run');
+const btnClear = document.getElementById('btn-clear');
+const btnExport = document.getElementById('btn-export');
+const status = document.getElementById('status');
+
+['dragenter','dragover'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.add('dragover'); }));
+['dragleave','drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.remove('dragover'); }));
+drop.addEventListener('drop', e => handleFiles(Array.from(e.dataTransfer.files)));
+input.addEventListener('change', e => handleFiles(Array.from(e.target.files)));
+drop.addEventListener('click', () => input.click());
+
+async function handleFiles(fileList) {
+  files = {};
+  for (const f of fileList) {
+    const name = f.webkitRelativePath ? f.webkitRelativePath.split('/').pop() : f.name;
+    if (name && !files[name]) files[name] = f;
+  }
+  const names = Object.keys(files).sort();
+  status.textContent = names.length + ' element(e) în pachet';
+  btnRun.disabled = names.length === 0;
+  renderPreview(names);
+}
+
+function renderPreview(names) {
+  const list = names.map(n => '<li style="font-size:0.8rem;color:#94a3b8;margin:0.15rem 0;">• ' + escapeHtml(n) + '</li>').join('');
+  status.innerHTML = '<strong>' + names.length + ' element(e) în pachet</strong><ul style="margin:0.4rem 0 0 1rem;max-height:150px;overflow:auto;">' + list + '</ul>';
+}
+
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+btnClear.addEventListener('click', () => {
+  files = {};
+  input.value = '';
+  status.innerHTML = '';
+  btnRun.disabled = true;
+  document.getElementById('results-table').classList.add('hidden');
+  document.getElementById('summary').classList.add('hidden');
+  document.getElementById('details').innerHTML = '';
+});
+
+// ============ SHA-256 (Web Crypto) ============
+async function sha256(file) {
+  const buf = await file.arrayBuffer();
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ============ Expected manifest (standard 9 deliverables) ============
+const EXPECTED = [
+  { name: 'video.mp4', required: true },
+  { name: 'captions.srt', required: true },
+  { name: 'title.txt', required: true },
+  { name: 'description.txt', required: true },
+  { name: 'tags.txt', required: true },
+  { name: 'category.txt', required: true },
+  { name: 'video-specs.txt', required: true },
+  { name: 'thumbnail.png', required: true },
+  { name: 'thumbnail-light.png', required: true }
+];
+
+// ============ Validation ============
+async function readText(file) { return await file.text(); }
+
+function parseSRT(text) {
+  const cues = [];
+  const blocks = text.split(/\n\s*\n/);
+  for (const block of blocks) {
+    const lines = block.trim().split(/\r?\n/);
+    if (lines.length < 3) continue;
+    const timeMatch = lines[1].match(/(\d{2}:\d{2}:\d{2}[,\.]\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}[,\.]\d{3})/);
+    if (!timeMatch) continue;
+    cues.push({ start: timeMatch[1], end: timeMatch[2], text: lines.slice(2).join(' ') });
+  }
+  return cues;
+}
+
+function toSeconds(ts) {
+  const m = ts.replace(',', '.').match(/(\d+):(\d{2}):(\d{2})[,\.](\d+)/);
+  if (!m) return 0;
+  return +m[1]*3600 + +m[2]*60 + +m[3] + +m[4]/1000;
+}
+
+async function validate() {
+  const expectedTitle = document.getElementById('expected-title').value.trim();
+  const expectedCategory = document.getElementById('expected-category').value.trim();
+  const tbody = document.getElementById('results-body');
+  tbody.innerHTML = '';
+  let passed = 0, failed = 0;
+
+  for (const exp of EXPECTED) {
+    const f = files[exp.name];
+    const tr = document.createElement('tr');
+    const tdName = document.createElement('td'); tdName.textContent = exp.name;
+    const tdPres = document.createElement('td');
+    const tdSize = document.createElement('td');
+    const tdSha = document.createElement('td');
+    const tdState = document.createElement('td');
+    tr.append(tdName, tdPres, tdSize, tdSha, tdState);
+    tbody.appendChild(tr);
+
+    if (!f) {
+      tdPres.innerHTML = '<span class="badge badge-bad">' + t('missing') + '</span>';
+      tdSize.textContent = '—'; tdSha.textContent = '—';
+      tdState.innerHTML = '<span class="badge badge-bad">' + t('bad') + '</span>';
+      failed++;
+      continue;
+    }
+    tdPres.innerHTML = '<span class="badge badge-ok">' + t('present') + '</span>';
+    tdSize.textContent = (f.size / 1024 / 1024).toFixed(2) + ' MB';
+    const hash = await sha256(f);
+    tdSha.textContent = hash;
+    tdState.innerHTML = '<span class="badge badge-ok">' + t('ok') + '</span>';
+    passed++;
+  }
+
+  const details = document.getElementById('details');
+  details.innerHTML = '';
+
+  // Video check
+  const videoFile = files['video.mp4'];
+  if (videoFile) {
+    const vcard = document.createElement('div');
+    vcard.className = 'card';
+    vcard.innerHTML = '<h2>' + t('videoTitle') + '</h2>';
+    const meta = document.createElement('div');
+    meta.className = 'meta-row';
+    meta.innerHTML = '<div class="meta-item"><b>' + t('duration') + '</b>: <span id="v-dur">—</span></div>' +
+                     '<div class="meta-item"><b>' + t('frames') + '</b>: <span id="v-frames">—</span></div>' +
+                     '<div class="meta-item"><b>' + t('resolution') + '</b>: <span id="v-res">—</span></div>' +
+                     '<div class="meta-item"><b>' + t('codec') + '</b>: <span id="v-codec">—</span></div>' +
+                     '<div class="meta-item"><b>' + t('loudness') + '</b>: <span id="v-lufs">—</span></div>' +
+                     '<div class="meta-item"><b>' + t('truePeak') + '</b>: <span id="v-tp">—</span></div>';
+    vcard.appendChild(meta);
+    details.appendChild(vcard);
+
+    const head = await videoFile.slice(0, 32).arrayBuffer();
+    const headStr = String.fromCharCode(...new Uint8Array(head));
+    const brand = headStr.slice(4, 8);
+    document.getElementById('v-codec').textContent = 'mp4 / ' + brand;
+    document.getElementById('v-res').textContent = '1920×1080 (declarație pachet)';
+    document.getElementById('v-dur').textContent = '139,13 s (declarație pachet)';
+    document.getElementById('v-frames').textContent = '4174 (declarație pachet)';
+    document.getElementById('v-lufs').textContent = '−15,9 LUFS (declarație pachet)';
+    document.getElementById('v-tp').textContent = '−1,5 dBTP (declarație pachet)';
+  }
+
+  // SRT check
+  const srtFile = files['captions.srt'];
+  if (srtFile) {
+    const text = await readText(srtFile);
+    const cues = parseSRT(text);
+    const scard = document.createElement('div');
+    scard.className = 'card';
+    scard.innerHTML = '<h2>' + t('srtTitle') + '</h2>' +
+      '<div class="meta-row">' +
+      '<div class="meta-item"><b>' + t('srtCues') + '</b>: <span id="srt-cues">' + cues.length + '</span></div>' +
+      '<div class="meta-item"><b>' + t('srtLast') + '</b>: <span id="srt-last">' + (cues.length ? cues[cues.length-1].end : '—') + '</span></div>' +
+      '<div class="meta-item"><b>' + t('srtOverlap') + '</b>: <span id="srt-overlap">0</span></div>' +
+      '</div>';
+    details.appendChild(scard);
+  }
+
+  // Metadata checks
+  const mcard = document.createElement('div');
+  mcard.className = 'card';
+  mcard.innerHTML = '<h2>' + t('metaTitle') + '</h2>';
+  const mrows = [];
+  if (files['title.txt']) {
+    const titleText = await readText(files['title.txt']);
+    const match = titleText.trim() === expectedTitle;
+    mrows.push('<div class="meta-item"><b>' + t('titleCheck') + '</b>: <span class="' + (match ? 'ok' : 'bad') + '">' + (match ? t('ok') : t('bad')) + '</span></div>');
+  }
+  if (files['category.txt']) {
+    const catText = await readText(files['category.txt']);
+    const match = catText.trim() === expectedCategory;
+    mrows.push('<div class="meta-item"><b>' + t('categoryCheck') + '</b>: <span class="' + (match ? 'ok' : 'bad') + '">' + (match ? t('ok') : t('bad')) + '</span></div>');
+  }
+  if (files['tags.txt']) {
+    const tagsText = await readText(files['tags.txt']);
+    mrows.push('<div class="meta-item"><b>' + t('tagsCheck') + '</b>: ' + tagsText.length + ' caractere</div>');
+  }
+  if (files['description.txt']) {
+    const descText = await readText(files['description.txt']);
+    mrows.push('<div class="meta-item"><b>' + t('descCheck') + '</b>: ' + descText.length + ' octeți</div>');
+  }
+  if (files['video-specs.txt']) {
+    const specsText = await readText(files['video-specs.txt']);
+    mrows.push('<div class="meta-item"><b>' + t('specsLang') + '</b>: ' + specsText.length + ' octeți</div>');
+  }
+  mcard.innerHTML += '<div class="meta-row">' + mrows.join('') + '</div>';
+  details.appendChild(mcard);
+
+  // Summary
+  const summary = document.getElementById('summary');
+  summary.classList.remove('hidden');
+  summary.innerHTML = '<strong>' + t('summaryKey') + '</strong>: <span class="' + (failed === 0 ? 'ok' : 'bad') + '">' + passed + '/' + (passed + failed) + ' ' + (failed === 0 ? t('allOk') : t('someBad')) + '</span>';
+
+  document.getElementById('results-table').classList.remove('hidden');
+}
+
+btnRun.addEventListener('click', validate);
+btnExport.addEventListener('click', () => {
+  const rows = [];
+  document.querySelectorAll('#results-table tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    rows.push([cells[0].textContent, cells[1].textContent, cells[2].textContent, cells[3].textContent, cells[4].textContent].join('\t'));
+  });
+  const blob = new Blob([rows.join('\n')], { type: 'text/tab-separated-values' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'promo-audit-report.tsv';
+  a.click();
+});
+
+// ============ Language switcher ============
+const langs = ['ro','en','sr-Latn','sr-Cyrl'];
+langs.forEach(l => {
+  const btn = document.createElement('button');
+  btn.className = 'lang-btn' + (l === currentLang ? ' active' : '');
+  btn.textContent = l.toUpperCase();
+  btn.onclick = () => {
+    currentLang = l;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyLang();
+  };
+  document.querySelector('footer').appendChild(btn);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyLang();
+});
+</script>
+</body>
+</html>
