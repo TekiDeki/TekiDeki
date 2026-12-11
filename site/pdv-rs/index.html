@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDV Calculator RS 2026</title>
+<meta name="description" content="Calculator PDV Serbia 2026. 20% și 10%. Fără PDV → cu PDV, cu PDV → fără PDV. Single-file, offline, fără server.">
+<meta name="theme-color" content="#0f172a">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --border: #334155;
+  }
+  html { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 1.1rem; margin: 0; letter-spacing: 0.05em; }
+  .tag { font-size: 0.75rem; padding: 0.15rem 0.5rem; background: #0ea5e9; color: #fff; border-radius: 999px; }
+  main { flex: 1; padding: 1.5rem; max-width: 900px; margin: 0 auto; width: 100%; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+  .card h2 { font-size: 0.95rem; margin: 0 0 1rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+  .row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .input-group { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; min-width: 200px; }
+  label { font-size: 0.85rem; color: var(--muted); }
+  input[type="number"], input[type="text"] { padding: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+  button {
+    background: var(--accent); color: #000; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: 600; cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .result-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 1rem; }
+  @media (min-width: 640px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+  .result-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .result-card .label { font-size: 0.8rem; color: var(--muted); }
+  .result-card .value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+  .result-card .value.ok { color: var(--ok); }
+  .result-card .value.bad { color: var(--bad); }
+  .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; margin-right: 0.3rem; }
+  .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); }
+  .badge-bad { background: rgba(239, 68, 68, 0.15); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .hidden { display: none !important; }
+  .meta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .meta-item { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.8rem; color: var(--muted); }
+  .meta-item b { color: var(--text); }
+  .lang-bar { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+  .lang-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.3rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); }
+  #status { margin-top: 0.75rem; font-size: 0.85rem; min-height: 1.2rem; }
+  footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: auto;
+  }
+  .disclaimer { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PDV Calculator RS 2026</h1>
+  <span class="tag">Single-file · Offline · Fără server</span>
+</header>
+
+<main>
+  <div class="lang-bar">
+    <button class="lang-btn active" data-lang="ro">RO</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="sr-latn">SR</button>
+    <button class="lang-btn" data-lang="sr-cyr">Ср</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2><span>Intrare</span> <span id="badge"></span></h2>
+      <div class="input-group">
+        <label>Suma (RSD)</label>
+        <input type="number" id="amount" placeholder="10000" value="10000">
+      </div>
+      <div class="input-group" style="margin-top: 1rem;">
+        <label>Rata PDV</label>
+<select id="rate">
+  <option value="20" id="opt20">20% (standard)</option>
+  <option value="10" id="opt10">10% (redus)</option>
+</select>
+      </div>
+      <div class="row" style="margin-top: 1rem;">
+        <button id="btn-calc" disabled>Calculatează</button>
+        <button class="button secondary" id="btn-clear">Șterge</button>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Rezultat</span></h2>
+      <div class="result-grid">
+        <div class="result-card">
+          <div class="label">Bază (fără PDV)</div>
+          <div class="value ok" id="base">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">PDV</div>
+          <div class="value bad" id="vat">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Total (cu PDV)</div>
+          <div class="value bad" id="total">0 RSD</div>
+        </div>
+        <div class="result-card">
+          <div class="label">Rata aplicată</div>
+          <div class="value" id="rate-display">20%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2><span>Modalități</span></h2>
+      <div class="row">
+        <button id="btn-gross-to-net" class="button secondary">Fără PDV → cu PDV</button>
+        <button id="btn-net-to-gross" class="button secondary">Cu PDV → fără PDV</button>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem;">Selectează suma, apoi apasă butonul corespunzător.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  PDV Calculator RS &nbsp;·&nbsp; Single-file HTML/JS, fără dependențe, fără server, fără telemetrie, fără cookie-uri &nbsp;·&nbsp;
+  <a href="https://paypal.me/TekiDeki" style="color: var(--accent);">paypal.me/TekiDeki</a>
+  <div class="disclaimer">Coeficienți 2026 (RS): PDV standard 20%, PDV redus 10%. Verifică coeficienții curenti înainte de orice calcul oficial.</div>
+</footer>
+
+<script>
+const F = {
+  ro: {
+    enter: 'Intrare', result: 'Rezultat', modes: 'Modalități',
+    amount: 'Suma (RSD)', rate: 'Rata PDV', calc: 'Calculatează', clear: 'Șterge',
+    base: 'Bază (fără PDV)', vat: 'PDV', total: 'Total (cu PDV)',
+    rateLabel: 'Rata aplicată', modeGrossToNet: 'Fără PDV → cu PDV', modeNetToGross: 'Cu PDV → fără PDV',
+    hint: 'Selectează suma, apoi apasă butonul corespunzător.',
+    rate20: '20% (standard)', rate10: '10% (redus)'
+  },
+  en: {
+    enter: 'Input', result: 'Result', modes: 'Modes',
+    amount: 'Amount (RSD)', rate: 'VAT rate', calc: 'Calculate', clear: 'Clear',
+    base: 'Base (excl. VAT)', vat: 'VAT', total: 'Total (incl. VAT)',
+    rateLabel: 'Rate applied', modeGrossToNet: 'Excl. → Incl. VAT', modeNetToGross: 'Incl. → Excl. VAT',
+    hint: 'Select the amount, then press the corresponding button.',
+    rate20: '20% (standard)', rate10: '10% (reduced)'
+  }
+};
+let LANG = 'ro';
+
+const el = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ro-RO', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+function setMode(mode) {
+  // mode: 'inc' (excl -> incl) or 'excl' (incl -> excl)
+  el('btn-gross-to-net').classList.toggle('button-secondary-active', mode === 'inc');
+  el('btn-net-to-gross').classList.toggle('button-secondary-active', mode === 'excl');
+  window.pdvMode = mode;
+  calc();
+}
+
+function calc() {
+  const amount = parseFloat(el('amount').value) || 0;
+  if (!amount) {
+    el('base').textContent = '0 RSD';
+    el('vat').textContent = '0 RSD';
+    el('total').textContent = '0 RSD';
+    return;
+  }
+  const rate = parseFloat(el('rate').value) || 20;
+  const pct = rate / 100;
+  let base, vat, total;
+
+  if (window.pdvMode === 'excl') {
+    // amount is total incl VAT, compute base excl
+    base = amount / (1 + pct);
+    vat = amount - base;
+    total = amount;
+  } else {
+    // amount is base excl VAT, compute total incl
+    base = amount;
+    vat = amount * pct;
+    total = amount + vat;
+  }
+
+  el('base').textContent = fmt(base) + ' RSD';
+  el('vat').textContent = fmt(vat) + ' RSD';
+  el('total').textContent = fmt(total) + ' RSD';
+  el('rate-display').textContent = rate + '%';
+}
+
+function clearForm() {
+  el('amount').value = '';
+  el('base').textContent = '0 RSD';
+  el('vat').textContent = '0 RSD';
+  el('total').textContent = '0 RSD';
+}
+
+function setLang(lang) {
+  LANG = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const t = F[lang];
+  el('badge').textContent = '';
+  // h2 headers
+  const h2s = document.querySelectorAll('h2 > span:first-child');
+  if (h2s[0]) h2s[0].textContent = t.enter;
+  if (h2s[1]) h2s[1].textContent = t.result;
+  if (h2s[2]) h2s[2].textContent = t.modes;
+  el('amount').placeholder = t.amount.replace(' (RSD)', '');
+  el('btn-calc').textContent = t.calc;
+  el('btn-clear').textContent = t.clear;
+  document.getElementById('base').previousElementSibling.textContent = t.base;
+  document.getElementById('vat').previousElementSibling.textContent = t.vat;
+  document.getElementById('total').previousElementSibling.textContent = t.total;
+  document.getElementById('rate-display').previousElementSibling.textContent = t.rateLabel;
+  document.getElementById('btn-gross-to-net').textContent = t.modeGrossToNet;
+  document.getElementById('btn-net-to-gross').textContent = t.modeNetToGross;
+  // rate options
+  document.getElementById('opt20').textContent = t.rate20;
+  document.getElementById('opt10').textContent = t.rate10;
+  calc();
+}
+
+el('amount').addEventListener('input', calc);
+el('rate').addEventListener('change', calc);
+el('btn-calc').addEventListener('click', calc);
+el('btn-clear').addEventListener('click', clearForm);
+el('btn-gross-to-net').addEventListener('click', () => setMode('inc'));
+el('btn-net-to-gross').addEventListener('click', () => setMode('excl'));
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.addEventListener('click', () => setLang(b.dataset.lang));
+});
+
+// init
+window.pdvMode = 'inc';
+setLang('ro');
+calc();
+</script>
+</body>
+</html>
