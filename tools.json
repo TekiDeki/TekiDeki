@@ -1508,6 +1508,48 @@
       "size": {
         "text": "13 KB"
       }
+    },
+    {
+      "slug": "json-format",
+      "name": "JSON Formatter & Validator",
+      "url": "https://tekideki.github.io/JSON-Formatter/",
+      "repo": "https://github.com/TekiDeki/JSON-Formatter",
+      "path": "/json-format",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "key": "json-format.tag",
+        "text": "Format, validate and beautify JSON locally."
+      },
+      "desc": {
+        "key": "json-format.desc",
+        "text": "Paste raw JSON and get it formatted, validated or minified - all inside your browser. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "key": "json-format.f1",
+          "text": "pretty-print JSON"
+        },
+        {
+          "key": "json-format.f2",
+          "text": "validate syntax"
+        },
+        {
+          "key": "json-format.f3",
+          "text": "minify output"
+        },
+        {
+          "key": "json-format.f4",
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "13 KB"
+      }
     }
   ]
 }

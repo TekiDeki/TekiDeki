@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Formatter &amp; Validator - TekiDeki</title>
+<meta name="description" content="Format, validate and beautify JSON locally. Single file, offline, no upload.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --bg: #0b0f19; --fg: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --card: #111827; --border: #1f2937; --ok: #22c55e; --err: #f87171; --input: #1f2937; }
+  .light { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #0ea5e9; --card: #ffffff; --border: #cbd5e1; --ok: #15803d; --err: #dc2626; --input: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body { line-height: 1.5; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 0.125rem; }
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
+  .theme-toggle:hover { background: var(--border); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  textarea { width: 100%; height: 320px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.625rem; padding: 0.75rem; resize: vertical; outline: none; }
+  textarea:focus { border-color: var(--accent); ring: 0 0 0 3px rgba(56,189,248,0.2); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .output { background: var(--card); border: 1px solid var(--border); border-radius: 0.625rem; padding: 0.75rem; height: 320px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; white-space: pre-wrap; word-wrap: break-word; }
+  .output.valid { color: var(--ok); }
+  .output.invalid { color: var(--err); }
+  .status { grid-column: 1 / -1; font-size: 0.875rem; padding: 0.625rem 0.875rem; border-radius: 0.625rem; background: var(--card); border: 1px solid var(--border); display: none; align-items: center; gap: 0.5rem; }
+  .status.show { display: flex; }
+  .status.ok { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: var(--ok); }
+  .status.err { background: rgba(248,113,113,0.1); border-color: rgba(248,113,113,0.3); color: var(--err); }
+  .btn-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+  button { background: var(--accent); color: #000; border: none; padding: 0.625rem 1rem; border-radius: 0.625rem; font-weight: 600; cursor: pointer; font-size: 0.9375rem; }
+  button:hover { opacity: 0.9; }
+  button.secondary { background: var(--border); color: var(--fg); }
+  .examples { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+  .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 0.375rem 0.75rem; border-radius: 999px; font-size: 0.8125rem; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--fg); }
+  footer { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .lang { font-size: 0.75rem; }
+  .lang a { color: var(--muted); text-decoration: none; margin: 0 0.25rem; }
+  .lang a.active { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>JSON Formatter <span style="color:var(--muted); font-weight:400;">&amp; Validator</span></h1>
+        <div class="subtitle">Format, validate and beautify JSON locally - no upload, no server.</div>
+      </div>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div>
+      <textarea id="input" placeholder="Paste JSON here..."></textarea>
+      <div class="btn-row">
+        <button id="formatBtn">Format</button>
+        <button class="secondary" id="validateBtn">Validate</button>
+        <button class="secondary" id="minifyBtn">Minify</button>
+        <button class="secondary" id="copyBtn">Copy</button>
+        <button class="secondary" id="clearBtn">Clear</button>
+      </div>
+      <div class="examples">
+        <span class="chip" data-ex='{"name":"Ana","city":"Vrsac"}'>Simple object</span>
+        <span class="chip" data-ex='{"users":[{"id":1,"name":"Ana"},{"id":2,"name":"Marko"}]}'>Array</span>
+        <span class="chip" data-ex='{"deep":{"nested":{"value":42}}}'>Nested</span>
+      </div>
+    </div>
+    <div>
+      <div id="output" class="output"></div>
+    </div>
+    <div class="status" id="status">
+      <span id="statusIcon"></span>
+      <span id="statusText"></span>
+    </div>
+    <div class="examples" style="margin-top:0.5rem;">
+      <span class="chip" data-lang="en">English</span>
+      <span class="chip" data-lang="ro">Romana</span>
+      <span class="chip" data-lang="sr-latn">Srpski (latinica)</span>
+      <span class="chip" data-lang="sr-cyr">Српски (ћирилица)</span>
+    </div>
+  </main>
+  <footer>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
+    <div class="lang">
+      <a href="#" class="active" data-lang="en">EN</a>
+      <a href="#" data-lang="ro">RO</a>
+      <a href="#" data-lang="sr-latn">SR</a>
+      <a href="#" data-lang="sr-cyr">SR</a>
+    </div>
+    <div style="margin-left:auto;">
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  const I18N = {
+    en: {
+      tag: "Format, validate and beautify JSON locally.",
+      desc: "Paste raw JSON and get it formatted, validated or minified - all inside your browser. Nothing is uploaded.",
+      f1: "pretty-print JSON",
+      f2: "validate syntax",
+      f3: "minify output",
+      f4: "offline, single file",
+      inputPlaceholder: "Paste JSON here...",
+      format: "Format",
+      validate: "Validate",
+      minify: "Minify",
+      copy: "Copy",
+      clear: "Clear",
+      valid: "Valid JSON -",
+      invalid: "Invalid JSON -",
+      chars: "characters",
+      lines: "lines",
+      footer: "TekiDeki - small, fast web tools. Privacy first.",
+      sponsor: "Sponsor",
+      langEn: "English", langRo: "Romana", langSrLatn: "Srpski (latinica)", langSrCyr: "Српски (ћирилица)",
+      simple: "Simple object", array: "Array", nested: "Nested"
+    },
+    ro: {
+      tag: "Formateaza, valideaza si beautifica JSON local.",
+      desc: "Inserez JSON brut si il formatez, validez sau minifyz - totul in browser. Nimic nu este incarcat pe server.",
+      f1: "pretty-print JSON",
+      f2: "valideaza sintaxa",
+      f3: "minify output",
+      f4: "offline, single file",
+      inputPlaceholder: "Inserez JSON aici...",
+      format: "Formateaza",
+      validate: "Valideaza",
+      minify: "Minify",
+      copy: "Copieaza",
+      clear: "Goleste",
+      valid: "JSON valid -",
+      invalid: "JSON invalid -",
+      chars: "caractere",
+      lines: "linii",
+      footer: "TekiDeki - unelte web mici, rapide. Prioritate la privacitate.",
+      sponsor: "Sponsorizeaza",
+      langEn: "English", langRo: "Romana", langSrLatn: "Srpski (latinica)", langSrCyr: "Српски (ћирилица)",
+      simple: "Obiect simplu", array: "Sir", nested: "Imbricat"
+    },
+    "sr-latn": {
+      tag: "Formatiraj, validiraj i lepo은 JSON lokalno.",
+      desc: "Zalepi surov JSON i formatiranje, validiraj ili sažmi - sve u pretraživaču. NIšta se ne prikazuje na server.",
+      f1: "pretty-print JSON",
+      f2: "proveri sintaksu",
+      f3: "sažmi izlaz",
+      f4: "offline, single file",
+      inputPlaceholder: "Zalepi JSON ovde...",
+      format: "Format",
+      validate: "Validiraj",
+      minify: "Sažmi",
+      copy: "Kopiraj",
+      clear: "Očisti",
+      valid: "Valedan JSON -",
+      invalid: "Nevažeći JSON -",
+      chars: "znakova",
+      lines: "linija",
+      footer: "TekiDeki - male, brze web alate. Prva je privatnost.",
+      sponsor: "Sponzor",
+      langEn: "English", langRo: "Romana", langSrLatn: "Srpski (latinica)", langSrCyr: "Српски (ћирилица)",
+      simple: "Jednostavan objekat", array: "Niz", nested: "Gnezdeno"
+    },
+    "sr-cyr": {
+      tag: "Форматирај, валидирај и лепо саказај JSON локално.",
+      desc: "Залепи суров JSON и форматирај, валидирај или сажами - све у претраживачу. Ништа се не приказује на серверу.",
+      f1: "pretty-print JSON",
+      f2: "провери синтаксу",
+      f3: "сажами излаз",
+      f4: "offline, single file",
+      inputPlaceholder: "Залепи JSON овде...",
+      format: "Формат",
+      validate: "Валидирај",
+      minify: "Сажами",
+      copy: "Копирај",
+      clear: "Очисти",
+      valid: "Важећи JSON -",
+      invalid: "Неважећи JSON -",
+      chars: "знакова",
+      lines: "линија",
+      footer: "ТекиДеки - мале, брзе веб алатке. Прва је приватност.",
+      sponsor: "Спонзор",
+      langEn: "English", langRo: "Romana", langSrLatn: "Srpski (latinica)", langSrCyr: "Српски (ћирилица)",
+      simple: "Једnostavan објекат", array: "Низ", nested: "Гнездењено"
+    }
+  };
+
+  var currentLang = 'en';
+  var inputEl = document.getElementById('input');
+  var outputEl = document.getElementById('output');
+  var statusEl = document.getElementById('status');
+  var statusIcon = document.getElementById('statusIcon');
+  var statusText = document.getElementById('statusText');
+
+  function t(key) { return I18N[currentLang][key] || key; }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('a[data-lang]').forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+    });
+    inputEl.placeholder = t('inputPlaceholder');
+    document.getElementById('formatBtn').textContent = t('format');
+    document.getElementById('validateBtn').textContent = t('validate');
+    document.getElementById('minifyBtn').textContent = t('minify');
+    document.getElementById('copyBtn').textContent = t('copy');
+    document.getElementById('clearBtn').textContent = t('clear');
+    document.querySelector('.lang a:nth-child(1)').textContent = t('langEn');
+    document.querySelector('.lang a:nth-child(2)').textContent = t('langRo');
+    document.querySelector('.lang a:nth-child(3)').textContent = t('langSrLatn');
+    document.querySelector('.lang a:nth-child(4)').textContent = t('langSrCyr');
+    update();
+  }
+
+  function update() {
+    var raw = inputEl.value;
+    try {
+      var parsed = JSON.parse(raw);
+      var pretty = JSON.stringify(parsed, null, 2);
+      outputEl.textContent = pretty;
+      outputEl.className = 'output valid';
+      statusEl.style.display = 'flex';
+      statusEl.className = 'status show ok';
+      statusIcon.textContent = '&#10003;';
+      statusText.textContent = t('valid') + ' ' + pretty.length + ' ' + t('chars') + ', ' + (pretty.split('\\n').length) + ' ' + t('lines');
+    } catch (e) {
+      outputEl.textContent = raw ? ('# ' + e.message) : '';
+      outputEl.className = 'output invalid';
+      statusEl.style.display = 'flex';
+      statusEl.className = 'status show err';
+      statusIcon.textContent = '&#10007;';
+      statusText.textContent = t('invalid') + ' ' + e.message;
+    }
+  }
+
+  function format() {
+    var raw = inputEl.value;
+    try {
+      var parsed = JSON.parse(raw);
+      inputEl.value = JSON.stringify(parsed, null, 2);
+      update();
+    } catch (e) {
+      // keep as is
+    }
+  }
+
+  function validate() {
+    update();
+  }
+
+  function minify() {
+    var raw = inputEl.value;
+    try {
+      var parsed = JSON.parse(raw);
+      var min = JSON.stringify(parsed);
+      inputEl.value = min;
+      outputEl.textContent = min;
+      outputEl.className = 'output valid';
+      statusEl.style.display = 'flex';
+      statusEl.className = 'status show ok';
+      statusIcon.textContent = '&#10003;';
+      statusText.textContent = t('valid') + ' ' + min.length + ' ' + t('chars') + ', ' + (min.split('\\n').length) + ' ' + t('lines');
+    } catch (e) {
+      outputEl.textContent = raw ? ('# ' + e.message) : '';
+      outputEl.className = 'output invalid';
+      statusEl.style.display = 'flex';
+      statusEl.className = 'status show err';
+      statusIcon.textContent = '&#10007;';
+      statusText.textContent = t('invalid') + ' ' + e.message;
+    }
+  }
+
+  function copy() {
+    var text = outputEl.textContent || inputEl.value;
+    navigator.clipboard.writeText(text).then(function() {
+      var old = statusText.textContent;
+      statusText.textContent = 'Copied!';
+      setTimeout(function() { statusText.textContent = old; }, 1200);
+    });
+  }
+
+  function clear() {
+    inputEl.value = '';
+    outputEl.textContent = '';
+    statusEl.style.display = 'none';
+  }
+
+  function loadExample(data) {
+    inputEl.value = data;
+    update();
+  }
+
+  function toggleTheme() {
+    document.documentElement.classList.toggle('light');
+    localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  }
+
+  inputEl.addEventListener('input', update);
+  document.getElementById('formatBtn').addEventListener('click', format);
+  document.getElementById('validateBtn').addEventListener('click', validate);
+  document.getElementById('minifyBtn').addEventListener('click', minify);
+  document.getElementById('copyBtn').addEventListener('click', copy);
+  document.getElementById('clearBtn').addEventListener('click', clear);
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+  document.querySelectorAll('.examples .chip[data-ex]').forEach(function(chip) {
+    chip.addEventListener('click', function() { loadExample(chip.getAttribute('data-ex')); });
+  });
+  document.querySelectorAll('.examples .chip[data-lang]').forEach(function(chip) {
+    chip.addEventListener('click', function() { setLang(chip.getAttribute('data-lang')); });
+  });
+  document.querySelectorAll('a[data-lang]').forEach(function(a) {
+    a.addEventListener('click', function(e) { e.preventDefault(); setLang(a.getAttribute('data-lang')); });
+  });
+
+  if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+
+  setLang(currentLang);
+})();
+</script>
+</body>
+</html>
