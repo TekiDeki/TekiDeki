@@ -81,7 +81,7 @@ def citeste_registru() -> list[dict]:
         for cheie in ("url", "repo"):
             if not u[cheie].startswith("https://"):
                 eroare("%s: %s trebuie sa fie https" % (u["slug"], cheie))
-        if u["path"] and not re.fullmatch(r"/[a-z0-9-]+", u["path"]):
+        if u.get("path") and not re.fullmatch(r"/[a-z0-9-]+", u["path"]):
             eroare("%s: link scurt nepermis: %r" % (u["slug"], u["path"]))
     sluguri = [u["slug"] for u in unelte]
     if len(sluguri) != len(set(sluguri)):

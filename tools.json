@@ -1372,7 +1372,6 @@
       "name": "Promo-Package-Auditor",
       "url": "https://freehtml.dev/promo-audit/",
       "repo": "https://github.com/TekiDeki/TekiDeki",
-      "path": "/promo-audit",
       "tags": [
         "dev",
         "promo"
@@ -1416,7 +1415,6 @@
       "name": "Salariu Brut-Neto RS 2026",
       "url": "https://freehtml.dev/salar-rs/",
       "repo": "https://github.com/TekiDeki/TekiDeki",
-      "path": "/salar-rs",
       "tags": ["finance", "rs"],
       "hue": "#22c55e",
       "glyph": "💶",
