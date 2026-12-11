@@ -2,7 +2,7 @@
   "tools": [
     {
       "slug": "convert",
-      "name": "Unit Atlas · Unit Converter",
+      "name": "Unit Atlas \u00b7 Unit Converter",
       "url": "https://tekideki.github.io/Unit-Converter/",
       "repo": "https://github.com/TekiDeki/Unit-Converter",
       "path": "/convert",
@@ -10,7 +10,7 @@
         "dev"
       ],
       "hue": "#c5ed91",
-      "glyph": "⇄",
+      "glyph": "\u21c4",
       "tag": {
         "key": "convert.tag",
         "text": "A world of measures. Made simple."
@@ -56,21 +56,21 @@
         "money"
       ],
       "hue": "#f2a65a",
-      "glyph": "🛒",
+      "glyph": "\ud83d\uded2",
       "tag": {
         "key": "cheaper.tag",
         "text": "Never lose the grocery-aisle math again."
       },
       "desc": {
         "key": "cheaper.desc",
-        "text": "Type in two products - price and size - and get an instant price-per-unit verdict: “B is 12% cheaper.”"
+        "text": "Type in two products - price and size - and get an instant price-per-unit verdict: \u201cB is 12% cheaper.\u201d"
       },
       "features": [
         {
-          "text": "g ↔ kg ↔ oz ↔ lb"
+          "text": "g \u2194 kg \u2194 oz \u2194 lb"
         },
         {
-          "text": "ml ↔ L"
+          "text": "ml \u2194 L"
         },
         {
           "key": "cheaper.f3",
@@ -98,7 +98,7 @@
         "money"
       ],
       "hue": "#5ec27a",
-      "glyph": "💰",
+      "glyph": "\ud83d\udcb0",
       "tag": {
         "key": "money.tag",
         "text": "Your finances, without handing over your data."
@@ -140,7 +140,7 @@
         "money"
       ],
       "hue": "#38bdf8",
-      "glyph": "🏦",
+      "glyph": "\ud83c\udfe6",
       "tag": {
         "key": "loan.tag",
         "text": "Monthly payment, total interest and a full repayment plan."
@@ -182,7 +182,7 @@
         "dev"
       ],
       "hue": "#f59e0b",
-      "glyph": "⚡",
+      "glyph": "\u26a1",
       "tag": {
         "key": "circuit.tag",
         "text": "Breadboard simulator with LEDs, sensors and transistors."
@@ -224,7 +224,7 @@
         "dev"
       ],
       "hue": "#c084fc",
-      "glyph": "🎨",
+      "glyph": "\ud83c\udfa8",
       "tag": {
         "key": "prompts.tag",
         "text": "The Luminance Master - prompts that actually work."
@@ -244,7 +244,7 @@
           "text": "Stable Diffusion"
         },
         {
-          "text": "DALL·E 3"
+          "text": "DALL\u00b7E 3"
         },
         {
           "key": "prompts.f5",
@@ -261,7 +261,7 @@
     },
     {
       "slug": "bmi",
-      "name": "Calculator IMC · BMI",
+      "name": "Calculator IMC \u00b7 BMI",
       "url": "https://tekideki.github.io/BMI-Calculator/",
       "repo": "https://github.com/TekiDeki/BMI-Calculator",
       "path": "/bmi",
@@ -269,7 +269,7 @@
         "health"
       ],
       "hue": "#60a5fa",
-      "glyph": "⚖️",
+      "glyph": "\u2696\ufe0f",
       "tag": {
         "key": "bmi.tag",
         "text": "Your BMI in two taps - in four languages."
@@ -309,7 +309,7 @@
         "dev"
       ],
       "hue": "#38bdf8",
-      "glyph": "📱",
+      "glyph": "\ud83d\udcf1",
       "tag": {
         "key": "preview.tag",
         "text": "Any page, on any device, in seconds."
@@ -353,7 +353,7 @@
         "money"
       ],
       "hue": "#f472b6",
-      "glyph": "📓",
+      "glyph": "\ud83d\udcd3",
       "tag": {
         "key": "bets.tag",
         "text": "A private bet journal - not betting advice."
@@ -386,7 +386,7 @@
     },
     {
       "slug": "words",
-      "name": "LexiGen · Random Word",
+      "name": "LexiGen \u00b7 Random Word",
       "url": "https://tekideki.github.io/Generator-Random-Word/",
       "repo": "https://github.com/TekiDeki/Generator-Random-Word",
       "path": "/words",
@@ -394,7 +394,7 @@
         "text"
       ],
       "hue": "#a3e635",
-      "glyph": "🔤",
+      "glyph": "\ud83d\udd24",
       "tag": {
         "key": "words.tag",
         "text": "Find a word. Start an idea."
@@ -440,7 +440,7 @@
         "dev"
       ],
       "hue": "#94a3b8",
-      "glyph": "¶",
+      "glyph": "\u00b6",
       "tag": {
         "key": "lorem.tag",
         "text": "Placeholder text, exactly how you need it."
@@ -482,7 +482,7 @@
         "dev"
       ],
       "hue": "#fbbf24",
-      "glyph": "🔐",
+      "glyph": "\ud83d\udd10",
       "tag": {
         "key": "pass.tag",
         "text": "Random by design. Private by default."
@@ -523,7 +523,7 @@
         "media"
       ],
       "hue": "#2dd4bf",
-      "glyph": "📷",
+      "glyph": "\ud83d\udcf7",
       "tag": {
         "key": "qr.tag",
         "text": "Point, scan, know. Nothing is uploaded."
@@ -569,7 +569,7 @@
         "dev"
       ],
       "hue": "#d946ef",
-      "glyph": "📸",
+      "glyph": "\ud83d\udcf8",
       "tag": {
         "key": "pdfimg.tag",
         "text": "Every page as a JPG or PNG, made in the tab."
@@ -609,7 +609,7 @@
         "text"
       ],
       "hue": "#34d399",
-      "glyph": "💬",
+      "glyph": "\ud83d\udcac",
       "tag": {
         "key": "subs.tag",
         "text": "Subtitles that open cleanly, fixed in the tab."
@@ -653,7 +653,7 @@
         "text"
       ],
       "hue": "#93c5fd",
-      "glyph": "📋",
+      "glyph": "\ud83d\udccb",
       "tag": {
         "key": "cv.tag",
         "text": "A CV that prints, without the paywall."
@@ -696,7 +696,7 @@
         "money"
       ],
       "hue": "#7dd3fc",
-      "glyph": "🏷️",
+      "glyph": "\ud83c\udff7\ufe0f",
       "tag": {
         "key": "barcode.tag",
         "text": "Bars that print clean. Nothing leaves the tab."
@@ -739,7 +739,7 @@
         "dev"
       ],
       "hue": "#fb7185",
-      "glyph": "🖼️",
+      "glyph": "\ud83d\uddbc\ufe0f",
       "tag": {
         "key": "img.tag",
         "text": "Smaller photos. Without the metadata."
@@ -780,7 +780,7 @@
         "media"
       ],
       "hue": "#8b7cf6",
-      "glyph": "🎧",
+      "glyph": "\ud83c\udfa7",
       "tag": {
         "key": "tts-reader.tag",
         "text": "Listen to your text with the voices available in your browser."
@@ -823,7 +823,7 @@
         "dev"
       ],
       "hue": "#a78bfa",
-      "glyph": "🎨",
+      "glyph": "\ud83c\udfa8",
       "tag": {
         "key": "palette.tag",
         "text": "Every colour, measured. Nothing uploaded."
@@ -865,7 +865,7 @@
         "health"
       ],
       "hue": "#c63f6d",
-      "glyph": "📅",
+      "glyph": "\ud83d\udcc5",
       "tag": {
         "key": "cycle-calendar.tag",
         "text": "Your cycle, on your device."
@@ -907,7 +907,7 @@
         "media"
       ],
       "hue": "#17616f",
-      "glyph": "👤",
+      "glyph": "\ud83d\udc64",
       "tag": {
         "key": "photo-sheet.tag",
         "text": "Passport photos, printed at home."
@@ -991,7 +991,7 @@
         "dev"
       ],
       "hue": "#22c1d6",
-      "glyph": "🌍",
+      "glyph": "\ud83c\udf0d",
       "tag": {
         "key": "zones.tag",
         "text": "The hour that works for every city in the room."
@@ -1034,7 +1034,7 @@
         "text"
       ],
       "hue": "#e3a548",
-      "glyph": "📄",
+      "glyph": "\ud83d\udcc4",
       "tag": {
         "key": "pdf.tag",
         "text": "Merge, split and rotate PDFs without uploading them."
@@ -1077,7 +1077,7 @@
         "media"
       ],
       "hue": "#0f6674",
-      "glyph": "▦",
+      "glyph": "\u25a6",
       "tag": {
         "key": "qrgen.tag",
         "text": "A code that never expires, because no server is behind it."
@@ -1120,7 +1120,7 @@
         "text"
       ],
       "hue": "#0f6674",
-      "glyph": "✒️",
+      "glyph": "\u2712\ufe0f",
       "tag": {
         "key": "sign.tag",
         "text": "Put your signature on a PDF without uploading it."
@@ -1162,7 +1162,7 @@
         "learn"
       ],
       "hue": "#818cf8",
-      "glyph": "🃏",
+      "glyph": "\ud83c\udccf",
       "tag": {
         "key": "quiz.tag",
         "text": "Twelve questions a day, each one with its source."
@@ -1208,7 +1208,7 @@
         "dev"
       ],
       "hue": "#34d399",
-      "glyph": "📡",
+      "glyph": "\ud83d\udce1",
       "tag": {
         "key": "stability.tag",
         "text": "Is your connection solid, or just fast?"
@@ -1251,7 +1251,7 @@
         "text"
       ],
       "hue": "#3b82f6",
-      "glyph": "▤",
+      "glyph": "\u25a4",
       "tag": {
         "key": "csv.tag",
         "text": "Clean CSV files without sending them anywhere."
@@ -1335,7 +1335,7 @@
         "learn"
       ],
       "hue": "#f59e0b",
-      "glyph": "🎮",
+      "glyph": "\ud83c\udfae",
       "tag": {
         "key": "games.tag",
         "text": "Small games, one file each, no account."
@@ -1365,6 +1365,50 @@
       "size": {
         "key": "games.badge",
         "text": "4 languages"
+      }
+    },
+    {
+      "slug": "promo-audit",
+      "name": "Promo-Package-Auditor",
+      "url": "https://drive.google.com/file/d/1bC0xLxpVFWe7F-Uph-B0cDnGuba5dJ4v/view?usp=drivesdk",
+      "repo": "https://github.com/TekiDeki/TekiDeki",
+      "path": "/promo-audit",
+      "tags": [
+        "dev",
+        "promo"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "\ud83d\udd0d",
+      "tag": {
+        "key": "promo-audit.tag",
+        "text": "Verify promo packages before upload."
+      },
+      "desc": {
+        "key": "promo-audit.desc",
+        "text": "Check promo deliverables locally: exact file list, size, SHA-256, captions.srt, title, category and video-specs. Drag and drop a folder, run the audit, export a TSV report. Single HTML file, offline, no upload."
+      },
+      "features": [
+        {
+          "text": "exact file list"
+        },
+        {
+          "key": "promo-audit.f2",
+          "text": "SHA-256 checksums"
+        },
+        {
+          "key": "promo-audit.f3",
+          "text": "SRT validation"
+        },
+        {
+          "key": "promo-audit.f4",
+          "text": "TSV report export"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "24 KB"
       }
     }
   ]
