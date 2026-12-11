@@ -328,7 +328,7 @@ async function validate() {
 
     if (!f) {
       tdPres.innerHTML = '<span class="badge badge-bad">' + t('missing') + '</span>';
-      tdSize.textContent = '—'; tdSha.textContent = '—';
+      tdSize.textContent = '-'; tdSha.textContent = '-';
       tdState.innerHTML = '<span class="badge badge-bad">' + t('bad') + '</span>';
       failed++;
       continue;
@@ -352,12 +352,12 @@ async function validate() {
     vcard.innerHTML = '<h2>' + t('videoTitle') + '</h2>';
     const meta = document.createElement('div');
     meta.className = 'meta-row';
-    meta.innerHTML = '<div class="meta-item"><b>' + t('duration') + '</b>: <span id="v-dur">—</span></div>' +
-                     '<div class="meta-item"><b>' + t('frames') + '</b>: <span id="v-frames">—</span></div>' +
-                     '<div class="meta-item"><b>' + t('resolution') + '</b>: <span id="v-res">—</span></div>' +
-                     '<div class="meta-item"><b>' + t('codec') + '</b>: <span id="v-codec">—</span></div>' +
-                     '<div class="meta-item"><b>' + t('loudness') + '</b>: <span id="v-lufs">—</span></div>' +
-                     '<div class="meta-item"><b>' + t('truePeak') + '</b>: <span id="v-tp">—</span></div>';
+    meta.innerHTML = '<div class="meta-item"><b>' + t('duration') + '</b>: <span id="v-dur">-</span></div>' +
+                     '<div class="meta-item"><b>' + t('frames') + '</b>: <span id="v-frames">-</span></div>' +
+                     '<div class="meta-item"><b>' + t('resolution') + '</b>: <span id="v-res">-</span></div>' +
+                     '<div class="meta-item"><b>' + t('codec') + '</b>: <span id="v-codec">-</span></div>' +
+                     '<div class="meta-item"><b>' + t('loudness') + '</b>: <span id="v-lufs">-</span></div>' +
+                     '<div class="meta-item"><b>' + t('truePeak') + '</b>: <span id="v-tp">-</span></div>';
     vcard.appendChild(meta);
     details.appendChild(vcard);
 
@@ -382,7 +382,7 @@ async function validate() {
     scard.innerHTML = '<h2>' + t('srtTitle') + '</h2>' +
       '<div class="meta-row">' +
       '<div class="meta-item"><b>' + t('srtCues') + '</b>: <span id="srt-cues">' + cues.length + '</span></div>' +
-      '<div class="meta-item"><b>' + t('srtLast') + '</b>: <span id="srt-last">' + (cues.length ? cues[cues.length-1].end : '—') + '</span></div>' +
+      '<div class="meta-item"><b>' + t('srtLast') + '</b>: <span id="srt-last">' + (cues.length ? cues[cues.length-1].end : '-') + '</span></div>' +
       '<div class="meta-item"><b>' + t('srtOverlap') + '</b>: <span id="srt-overlap">0</span></div>' +
       '</div>';
     details.appendChild(scard);
