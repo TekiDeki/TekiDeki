@@ -1,4 +1,4 @@
-# CI Troubleshooting — note pentru viitor
+# CI Troubleshooting - note pentru viitor
 
 ## Problema
 CI GitHub Actions `Unit Atlas integration tests` eșua consecutive (run #158, #159) pe `TekiDeki/TekiDeki`.
