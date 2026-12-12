@@ -12,7 +12,6 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
   body { line-height: 1.5; }
-  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
   header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
   .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
@@ -20,10 +19,6 @@
   .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
   .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
   .theme-toggle:hover { background: var(--border); }
-  .lang-switch { display: flex; gap: 0.25rem; }
-  .lang-btn { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 0.375rem 0.625rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.8125rem; }
-  .lang-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-  .lang-btn:hover:not(.active) { border-color: var(--accent); color: var(--fg); }
   main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
   @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
   textarea { width: 100%; height: 300px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.625rem; padding: 0.75rem; resize: vertical; outline: none; }
@@ -50,85 +45,46 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1 data-i18n="page.title">Base64 Encoder <span style="color:var(--muted); font-weight:400;">&amp; Decoder</span></h1>
-        <div class="subtitle" data-i18n="page.subtitle">Encode and decode Base64 locally - no upload, no server.</div>
+        <h1>Base64 Encoder <span style="color:var(--muted); font-weight:400;">&amp; Decoder</span></h1>
+        <div class="subtitle">Encode and decode Base64 locally - no upload, no server.</div>
       </div>
       <div class="controls">
-        <div class="lang-switch" id="langSwitch"></div>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
       </div>
     </div>
   </header>
   <main>
     <div class="tabs">
-      <button class="tab active" id="tabEncode" data-mode="encode" data-i18n="tab.encode">Encode to Base64</button>
-      <button class="tab" id="tabDecode" data-mode="decode" data-i18n="tab.decode">Decode from Base64</button>
+      <button class="tab active" id="tabEncode">Encode to Base64</button>
+      <button class="tab" id="tabDecode">Decode from Base64</button>
     </div>
     <div>
-      <textarea id="input" placeholder="" data-i18n-attr="placeholder:input.placeholder"></textarea>
+      <textarea id="input" placeholder="Paste text or Base64 here..."></textarea>
     </div>
     <div>
       <div id="output" class="output"></div>
     </div>
     <div class="status" id="status">
-      <span id="statusIcon"></span>
-      <span id="statusText"></span>
+      <span id="statusIcon">&#10003;</span>
+      <span id="statusText">Ready</span>
     </div>
     <div class="btn-row">
-      <button id="convertBtn" data-i18n="btn.convert">Convert</button>
-      <button class="secondary" id="copyBtn" data-i18n="btn.copy">Copy</button>
-      <button class="secondary" id="clearBtn" data-i18n="btn.clear">Clear</button>
+      <button id="convertBtn">Convert</button>
+      <button class="secondary" id="copyBtn">Copy</button>
+      <button class="secondary" id="clearBtn">Clear</button>
     </div>
   </main>
   <footer>
-    <div data-i18n="footer.brand">TekiDeki - small, fast web tools. Privacy first.</div>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
     <div style="margin-left:auto;">
-      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener" data-i18n="footer.sponsor">Sponsor</a>
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
     </div>
   </footer>
 
 <script>
-var I18N = {
-  en: {
-    page: { title: "Base64 Encoder &amp; Decoder", subtitle: "Encode and decode Base64 locally - no upload, no server." },
-    tab: { encode: "Encode to Base64", decode: "Decode from Base64" },
-    input: { placeholder: "Paste text or Base64 here..." },
-    btn: { convert: "Convert", copy: "Copy", clear: "Clear" },
-    status: { valid: "Done - {n} characters", invalid: "Error - {m}", copied: "Copied!" },
-    footer: { brand: "TekiDeki - small, fast web tools. Privacy first.", sponsor: "Sponsor" },
-    lang: { en: "EN", ro: "RO", srLatn: "SR", srCyr: "СР" }
-  },
-  ro: {
-    page: { title: "Encodator &amp; Decodator Base64", subtitle: "Encodați și decodați Base64 local - fără upload, fără server." },
-    tab: { encode: "Encodează în Base64", decode: "Decodă din Base64" },
-    input: { placeholder: "Introduceți text sau Base64 aici..." },
-    btn: { convert: "Convertează", copy: "Copiază", clear: "Golește" },
-    status: { valid: "Gata - {n} caractere", invalid: "Eroare - {m}", copied: "Copiat!" },
-    footer: { brand: "TekiDeki - unelte web mici, rapide. Prioritate la privacitate.", sponsor: "Sponsorizează" },
-    lang: { en: "EN", ro: "RO", srLatn: "SR", srCyr: "СР" }
-  },
-  "sr-latn": {
-    page: { title: "Base64 Enkodirač &amp; Dekodirač", subtitle: "Enkodirajte i dekodirajte Base64 lokalno - bez slanja, bez servera." },
-    tab: { encode: "Enkodiraj u Base64", decode: "Dekodiraj iz Base64-a" },
-    input: { placeholder: "Zalepi tekst ili Base64 ovde..." },
-    btn: { convert: "Konvertuj", copy: "Kopiraj", clear: "Očisti" },
-    status: { valid: "Gotovo - {n} karaktera", invalid: "Greška - {m}", copied: "Kopirano!" },
-    footer: { brand: "TekiDeki - male, brze web alate. Prva je privatnost.", sponsor: "Sponzor" },
-    lang: { en: "EN", ro: "RO", srLatn: "SR", srCyr: "СР" }
-  },
-  "sr-cyr": {
-    page: { title: "Басе64 Енкодирач &amp; Декодирач", subtitle: "Енкодирајте и декодирајте Base64 локално - без слања, без сервера." },
-    tab: { encode: "Енкодирај у Base64", decode: "Декодирај из Base64-а" },
-    input: { placeholder: "Залепи текст или Base64 овде..." },
-    btn: { convert: "Конвертуј", copy: "Копирај", clear: "Очисти" },
-    status: { valid: "Готово - {n} знакова", invalid: "Грешка - {m}", copied: "Копирано!" },
-    footer: { brand: "ТекиДеки - мале, брзе веб алатке. Прва је приватност.", sponsor: "Спонзор" },
-    lang: { en: "EN", ro: "RO", srLatn: "SR", srCyr: "СР" }
-  }
-};
-
 (function() {
-  var currentLang = 'en';
+  'use strict';
+
   var mode = 'encode';
   var inputEl = document.getElementById('input');
   var outputEl = document.getElementById('output');
@@ -136,69 +92,25 @@ var I18N = {
   var statusIcon = document.getElementById('statusIcon');
   var statusText = document.getElementById('statusText');
 
-  function t(path) {
-    var parts = path.split('.');
-    var obj = I18N[currentLang];
-    for (var i = 0; i < parts.length; i++) {
-      obj = obj[parts[i]];
-      if (!obj) return path;
-    }
-    return obj;
-  }
-
-  function setLang(lang) {
-    currentLang = lang;
-    document.querySelectorAll('.lang-btn').forEach(function(btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-    });
-    // Update all data-i18n elements
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-      var key = el.getAttribute('data-i18n');
-      var val = t(key);
-      if (val) el.textContent = val;
-    });
-    // Update all data-i18n-attr elements (e.g. placeholder)
-    document.querySelectorAll('[data-i18n-attr]').forEach(function(el) {
-      var attr = el.getAttribute('data-i18n-attr');
-      var parts = attr.split(':');
-      var attrName = parts[0];
-      var key = parts[1];
-      var val = t(key);
-      if (val) el.setAttribute(attrName, val);
-    });
-    inputEl.placeholder = t('input.placeholder');
-    document.getElementById('convertBtn').textContent = t('btn.convert');
-    document.getElementById('copyBtn').textContent = t('btn.copy');
-    document.getElementById('clearBtn').textContent = t('btn.clear');
-    update();
-  }
-
-  function buildLangSwitch() {
-    var container = document.getElementById('langSwitch');
-    var langs = [
-      { code: 'en', label: 'EN' },
-      { code: 'ro', label: 'RO' },
-      { code: 'sr-latn', label: 'SR' },
-      { code: 'sr-cyr', label: 'СР' }
-    };
-    langs.forEach(function(l) {
-      var btn = document.createElement('button');
-      btn.className = 'lang-btn' + (l.code === currentLang ? ' active' : '');
-      btn.setAttribute('data-lang', l.code);
-      btn.textContent = l.label;
-      btn.addEventListener('click', function() { setLang(l.code); });
-      container.appendChild(btn);
-    });
-  }
-
   function setMode(m) {
     mode = m;
     document.querySelectorAll('.tab').forEach(function(tab) {
-      tab.classList.toggle('active', tab.getAttribute('data-mode') === m);
+      tab.classList.toggle('active', tab.id === 'tab' + (m === 'encode' ? 'Encode' : 'Decode'));
     });
-    inputEl.placeholder = t('input.placeholder');
-    document.getElementById('convertBtn').textContent = m === 'encode' ? t('tab.encode') : t('tab.decode');
+    inputEl.placeholder = m === 'encode' ? 'Paste text to encode...' : 'Paste Base64 to decode...';
+    document.getElementById('convertBtn').textContent = m === 'encode' ? 'Encode to Base64' : 'Decode from Base64';
     update();
+  }
+
+  function showStatus(ok, text) {
+    statusEl.style.display = 'flex';
+    statusEl.className = 'status show ' + (ok ? 'ok' : 'err');
+    statusIcon.textContent = ok ? '&#10003;' : '&#10007;';
+    statusText.textContent = text;
+  }
+
+  function hideStatus() {
+    statusEl.style.display = 'none';
   }
 
   function update() {
@@ -206,7 +118,7 @@ var I18N = {
     if (!raw) {
       outputEl.textContent = '';
       outputEl.className = 'output';
-      statusEl.style.display = 'none';
+      hideStatus();
       return;
     }
     try {
@@ -219,8 +131,8 @@ var I18N = {
         }
         result = btoa(binary);
       } else {
-        if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(raw)) {
-          throw new Error(t('status.invalid').replace('{m}', 'Invalid Base64 characters'));
+        if (!/^[A-Za-z0-9+\/]*={0,2}$/.test(raw.trim())) {
+          throw new Error('Invalid Base64 characters');
         }
         var binary = atob(raw);
         var bytes = new Uint8Array(binary.length);
@@ -231,17 +143,11 @@ var I18N = {
       }
       outputEl.textContent = result;
       outputEl.className = 'output valid';
-      statusEl.style.display = 'flex';
-      statusEl.className = 'status show ok';
-      statusIcon.textContent = '&#10003;';
-      statusText.textContent = t('status.valid').replace('{n}', result.length);
+      showStatus(true, 'Done - ' + result.length + ' characters');
     } catch (e) {
-      outputEl.textContent = raw ? ('# ' + e.message) : '';
+      outputEl.textContent = '# ' + e.message;
       outputEl.className = 'output invalid';
-      statusEl.style.display = 'flex';
-      statusEl.className = 'status show err';
-      statusIcon.textContent = '&#10007;';
-      statusText.textContent = t('status.invalid').replace('{m}', e.message);
+      showStatus(false, 'Error - ' + e.message);
     }
   }
 
@@ -251,22 +157,23 @@ var I18N = {
 
   function copy() {
     var text = outputEl.textContent || inputEl.value;
+    if (!text) return;
     navigator.clipboard.writeText(text).then(function() {
       var old = statusText.textContent;
-      statusText.textContent = t('status.copied');
-      setTimeout(function() { statusText.textContent = old; }, 1200);
+      showStatus(true, 'Copied!');
+      setTimeout(function() { showStatus(true, old); }, 1200);
     });
   }
 
   function clear() {
     inputEl.value = '';
     outputEl.textContent = '';
-    statusEl.style.display = 'none';
+    outputEl.className = 'output';
+    hideStatus();
   }
 
   function toggleTheme() {
     document.documentElement.classList.toggle('light');
-    localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
   }
 
   inputEl.addEventListener('input', update);
@@ -277,11 +184,7 @@ var I18N = {
   document.getElementById('clearBtn').addEventListener('click', clear);
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
-  buildLangSwitch();
-
-  if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
-
-  setLang(currentLang);
+  update();
 })();
 </script>
 </body>
