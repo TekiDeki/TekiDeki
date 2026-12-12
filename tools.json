@@ -1634,6 +1634,48 @@
       "size": {
         "text": "11 KB"
       }
+    },
+    {
+      "slug": "html-format",
+      "name": "HTML Formatter & Minifier",
+      "url": "https://tekideki.github.io/HTML-Formatter/",
+      "repo": "https://github.com/TekiDeki/HTML-Formatter",
+      "path": "/html-format",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "key": "html-format.tag",
+        "text": "Format and minify HTML locally."
+      },
+      "desc": {
+        "key": "html-format.desc",
+        "text": "Paste HTML and get it formatted with indentation or minified to a single line. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "key": "html-format.f1",
+          "text": "format HTML"
+        },
+        {
+          "key": "html-format.f2",
+          "text": "minify HTML"
+        },
+        {
+          "key": "html-format.f3",
+          "text": "input validation"
+        },
+        {
+          "key": "html-format.f4",
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "12 KB"
+      }
     }
   ]
 }
