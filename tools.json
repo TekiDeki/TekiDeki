@@ -1592,6 +1592,48 @@
       "size": {
         "text": "11 KB"
       }
+    },
+    {
+      "slug": "url-encode",
+      "name": "URL Encoder & Decoder",
+      "url": "https://tekideki.github.io/URL-Encoder/",
+      "repo": "https://github.com/TekiDeki/URL-Encoder",
+      "path": "/url-encode",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "key": "url-encode.tag",
+        "text": "Encode and decode URLs locally."
+      },
+      "desc": {
+        "key": "url-encode.desc",
+        "text": "Paste a URL or encoded string and convert it in your browser. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "key": "url-encode.f1",
+          "text": "encode URL"
+        },
+        {
+          "key": "url-encode.f2",
+          "text": "decode URL"
+        },
+        {
+          "key": "url-encode.f3",
+          "text": "input validation"
+        },
+        {
+          "key": "url-encode.f4",
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "11 KB"
+      }
     }
   ]
 }
