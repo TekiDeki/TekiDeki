@@ -1550,6 +1550,48 @@
       "size": {
         "text": "13 KB"
       }
+    },
+    {
+      "slug": "base64",
+      "name": "Base64 Encoder & Decoder",
+      "url": "https://tekideki.github.io/Base64-Encoder/",
+      "repo": "https://github.com/TekiDeki/Base64-Encoder",
+      "path": "/base64",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "key": "base64.tag",
+        "text": "Encode and decode Base64 locally."
+      },
+      "desc": {
+        "key": "base64.desc",
+        "text": "Paste text or Base64 and convert it in your browser. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "key": "base64.f1",
+          "text": "encode to Base64"
+        },
+        {
+          "key": "base64.f2",
+          "text": "decode from Base64"
+        },
+        {
+          "key": "base64.f3",
+          "text": "input validation"
+        },
+        {
+          "key": "base64.f4",
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "11 KB"
+      }
     }
   ]
 }

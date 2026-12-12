@@ -176,5 +176,7 @@
 /jwt/  https://tekideki.github.io/JWT-Decoder/   302
 /json-format   https://tekideki.github.io/JSON-Formatter/   302
 /json-format/  https://tekideki.github.io/JSON-Formatter/   302
+/base64   https://tekideki.github.io/Base64-Encoder/   302
+/base64/  https://tekideki.github.io/Base64-Encoder/   302
 #
 # Fara succesor, lasate 404 intentionat: tetris, 15-puzzle-game, wordle-game
