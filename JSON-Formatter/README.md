@@ -28,6 +28,8 @@ Open `index.html` in any modern browser, paste your JSON, and click **Format**, 
 
 Or visit the live version: https://tekideki.github.io/JSON-Formatter/
 
+Source: https://github.com/TekiDeki/JSON-Formatter
+
 ## License
 
 Apache-2.0. See `LICENSE`.

@@ -22,6 +22,8 @@ Open `index.html` in any modern browser, paste your text or Base64, choose Encod
 
 Or visit the live version: https://tekideki.github.io/Base64-Encoder/
 
+Source: https://github.com/TekiDeki/Base64-Encoder
+
 ## License
 
 Apache-2.0. See `LICENSE`.

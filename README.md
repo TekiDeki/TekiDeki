@@ -571,6 +571,8 @@ if a short link (`/convert`, `/money`) is missing from `site/_redirects`.
 | 📡 Internet Stability Test | **[tekideki.github.io/Internet-Stability-Test](https://tekideki.github.io/Internet-Stability-Test/)** |
 | 📊 CSV-Desk | **[tekideki.github.io/CSV-Desk](https://tekideki.github.io/CSV-Desk/)** |
 | #️⃣ Hash-Desk | **[tekideki.github.io/Hash-Desk](https://tekideki.github.io/Hash-Desk/)** |
+| 🔣 Base64 Encoder & Decoder | **[tekideki.github.io/Base64-Encoder](https://tekideki.github.io/Base64-Encoder/)** |
+| 📋 JSON Formatter & Validator | **[tekideki.github.io/JSON-Formatter](https://tekideki.github.io/JSON-Formatter/)** |
 | 🎮 Games | **[games.freehtml.dev](https://games.freehtml.dev/)** |
 | /AI Universal AI Commands | **[tekideki.github.io/Universal-AI-Commands](https://tekideki.github.io/Universal-AI-Commands/)** |
 
