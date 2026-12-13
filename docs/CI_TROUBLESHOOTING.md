@@ -23,3 +23,4 @@ node tests/redirects.cjs
 ## Observatie
 Testele Playwright (`unit-atlas.cjs`, `tools-registry.cjs`) nu ruleaza local in sandbox (lipsește `libnspr4`), dar trec pe GitHub Actions. Verificarea locala posibila e doar `sitemap-index.cjs`, `build-tools.py --check`, `redirects.cjs`.
 # CI re-trigger: Color Picker sitemap now deployed
+# CI re-trigger: 53 tools sitemap fully propagated
