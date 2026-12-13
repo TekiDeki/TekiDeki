@@ -1842,6 +1842,42 @@
       "size": {
         "text": "8 KB"
       }
+    },
+    {
+      "slug": "color-contrast",
+      "name": "Color Contrast Checker",
+      "url": "https://tekideki.github.io/Color-Contrast-Checker/",
+      "repo": "https://github.com/TekiDeki/Color-Contrast-Checker",
+      "path": "/color-contrast",
+      "tags": [
+        "dev",
+        "design"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Check WCAG contrast ratio between foreground and background colors."
+      },
+      "desc": {
+        "text": "Pick two colors and get the WCAG contrast ratio with AA and AAA pass/fail levels for normal and large text. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "WCAG contrast ratio"
+        },
+        {
+          "text": "AA / AAA levels"
+        },
+        {
+          "text": "normal and large text"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
     }
   ]
 }
