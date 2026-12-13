@@ -1878,6 +1878,114 @@
       "size": {
         "text": "9 KB"
       }
+    },
+    {
+      "slug": "uuid-generator",
+      "name": "UUID Generator",
+      "url": "https://tekideki.github.io/UUID-Generator/",
+      "repo": "https://github.com/TekiDeki/UUID-Generator",
+      "path": "/uuid-generator",
+      "tags": [
+        "dev",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate UUID v4 identifiers."
+      },
+      "desc": {
+        "text": "Generate UUID v4 identifiers with one click, individually or in batches. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "UUID v4 generation"
+        },
+        {
+          "text": "batch generation"
+        },
+        {
+          "text": "one-click copy"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "7 KB"
+      }
+    },
+    {
+      "slug": "password-strength",
+      "name": "Password Strength Checker",
+      "url": "https://tekideki.github.io/Password-Strength/",
+      "repo": "https://github.com/TekiDeki/Password-Strength",
+      "path": "/password-strength",
+      "tags": [
+        "security",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Check password strength locally."
+      },
+      "desc": {
+        "text": "Type a password and see its strength score, checks (length, uppercase, lowercase, digits, symbols) and suggestions to improve it. Everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "strength scoring"
+        },
+        {
+          "text": "length, case, digit, symbol checks"
+        },
+        {
+          "text": "improvement suggestions"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "text-diff",
+      "name": "Text Diff",
+      "url": "https://tekideki.github.io/Text-Diff/",
+      "repo": "https://github.com/TekiDeki/Text-Diff",
+      "path": "/text-diff",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Compare two texts side by side."
+      },
+      "desc": {
+        "text": "Paste two texts and see differences highlighted word by word. Side-by-side diff with copy and swap. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "side-by-side diff"
+        },
+        {
+          "text": "word-level highlighting"
+        },
+        {
+          "text": "copy and swap"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
     }
   ]
 }
