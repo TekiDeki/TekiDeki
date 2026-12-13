@@ -1986,6 +1986,185 @@
       "size": {
         "text": "9 KB"
       }
+    },
+    {
+      "slug": "markdown-to-html",
+      "name": "Markdown to HTML",
+      "url": "https://tekideki.github.io/Markdown-To-HTML/",
+      "repo": "https://github.com/TekiDeki/Markdown-To-HTML",
+      "path": "/markdown-to-html",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Convert Markdown to HTML in real time."
+      },
+      "desc": {
+        "text": "Type Markdown on the left and see HTML output on the right. Supports headings, bold, italic, lists, links, images, code blocks and blockquotes. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "real-time markdown conversion"
+        },
+        {
+          "text": "headings, lists, links, code blocks"
+        },
+        {
+          "text": "copy HTML result"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
+    },
+    {
+      "slug": "ip-subnet",
+      "name": "IP Subnet Calculator",
+      "url": "https://tekideki.github.io/IP-Subnet-Calculator/",
+      "repo": "https://github.com/TekiDeki/IP-Subnet-Calculator",
+      "path": "/ip-subnet",
+      "tags": [
+        "dev",
+        "network"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Calculate IP subnet details from CIDR notation."
+      },
+      "desc": {
+        "text": "Enter an IP address and CIDR prefix to get network address, broadcast address, subnet mask, wildcard mask, host range and host count. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "network, broadcast, mask"
+        },
+        {
+          "text": "usable host range"
+        },
+        {
+          "text": "binary representation"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "word-counter",
+      "name": "Word Counter",
+      "url": "https://tekideki.github.io/Word-Counter/",
+      "repo": "https://github.com/TekiDeki/Word-Counter",
+      "path": "/word-counter",
+      "tags": [
+        "text",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Count words, characters, sentences, paragraphs and reading time."
+      },
+      "desc": {
+        "text": "Paste or type text and see word count, character count, sentences, paragraphs, reading time and speaking time instantly. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "words, characters, sentences"
+        },
+        {
+          "text": "paragraphs, reading time"
+        },
+        {
+          "text": "longest word"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "7 KB"
+      }
+    },
+    {
+      "slug": "css-format",
+      "name": "CSS Formatter & Minifier",
+      "url": "https://tekideki.github.io/CSS-Formatter-And-Minifier/",
+      "repo": "https://github.com/TekiDeki/CSS-Formatter-And-Minifier",
+      "path": "/css-format",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Format CSS with indentation or minify to a single line."
+      },
+      "desc": {
+        "text": "Paste CSS and format it with proper indentation, or minify it to remove comments and whitespace. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "format CSS with indentation"
+        },
+        {
+          "text": "minify CSS to single line"
+        },
+        {
+          "text": "copy result"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "random-number",
+      "name": "Random Number Generator",
+      "url": "https://tekideki.github.io/Random-Number-Generator/",
+      "repo": "https://github.com/TekiDeki/Random-Number-Generator",
+      "path": "/random-number",
+      "tags": [
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate random numbers in a custom range."
+      },
+      "desc": {
+        "text": "Generate random integers in a custom min-max range, with optional unique numbers and batch generation. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "custom min-max range"
+        },
+        {
+          "text": "unique number option"
+        },
+        {
+          "text": "batch generation"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
     }
   ]
 }
