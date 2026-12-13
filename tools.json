@@ -1770,6 +1770,42 @@
       "size": {
         "text": "9 KB"
       }
+    },
+    {
+      "slug": "case-converter",
+      "name": "Case Converter",
+      "url": "https://tekideki.github.io/Case-Converter/",
+      "repo": "https://github.com/TekiDeki/Case-Converter",
+      "path": "/case-converter",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Convert text between camelCase, kebab-case, PascalCase, snake_case and more."
+      },
+      "desc": {
+        "text": "Paste or type text and instantly see all case conversions: camelCase, PascalCase, kebab-case, snake_case, UPPER_CASE, lowercase, Title Case and CONSTANT_CASE. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "camelCase, PascalCase, kebab-case"
+        },
+        {
+          "text": "snake_case, UPPER_CASE, lowercase"
+        },
+        {
+          "text": "Title Case, CONSTANT_CASE"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
     }
   ]
 }
