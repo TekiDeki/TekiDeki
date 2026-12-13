@@ -1,4 +1,4 @@
-# Template — nouă aplicație în ecosistemul TekiDeki / freeHTML.dev
+# Template - nouă aplicație în ecosistemul TekiDeki / freeHTML.dev
 
 Fiecare aplicație nouă urmează acest șablon, identic cu cele 34 de unelte existente.
 
@@ -23,7 +23,7 @@ Fiecare aplicație nouă urmează acest șablon, identic cu cele 34 de unelte ex
 | `index.html` | Aplicația completă, single-file, zero dependențe externe |
 | `README.md` | Descriere, cum se folosește, listă de caracteristici, coeficienți (dacă e cazul) |
 | `LICENSE` | Apache-2.0 (fix, fără modificări) |
-| `.github/FUNDING.yml` | `custom: ['https://paypal.me/TekiDeki']` — activează butonul "Sponsor" pe GitHub |
+| `.github/FUNDING.yml` | `custom: ['https://paypal.me/TekiDeki']` - activează butonul "Sponsor" pe GitHub |
 
 ---
 
@@ -74,15 +74,15 @@ Adaugă o intrare nouă în array-ul `tools`:
 ```
 
 **Câmpuri obligatorii:**
-- `slug` — lowercase, alfanumeric, cratimă (ex. `nume-app`)
-- `name` — titlu afișat în card
-- `url` — adresa GitHub Pages (`https://tekideki.github.io/Nume-Aplicatie/`)
-- `repo` — adresa reposului (`https://github.com/TekiDeki/Nume-Aplicatie`)
-- `path` — shortcut scurt (`/nume-app`)
-- `tags` — lista de etichete (ex. `["dev", "promo"]`, `["finance", "rs"]`)
-- `hue` — culoare accent în format `#rrggbb`
-- `glyph` — emoji sau SVG inline
-- `tag`, `desc`, `features`, `size` — conținutul cardului
+- `slug` - lowercase, alfanumeric, cratimă (ex. `nume-app`)
+- `name` - titlu afișat în card
+- `url` - adresa GitHub Pages (`https://tekideki.github.io/Nume-Aplicatie/`)
+- `repo` - adresa reposului (`https://github.com/TekiDeki/Nume-Aplicatie`)
+- `path` - shortcut scurt (`/nume-app`)
+- `tags` - lista de etichete (ex. `["dev", "promo"]`, `["finance", "rs"]`)
+- `hue` - culoare accent în format `#rrggbb`
+- `glyph` - emoji sau SVG inline
+- `tag`, `desc`, `features`, `size` - conținutul cardului
 
 ### 3.2 `site/_redirects`
 
@@ -133,25 +133,25 @@ Exemplu (limba română):
 }
 ```
 
-Textul de rezerva (`en`) din `tools.json` trebuie să fie identic cu `i18n.en` — altfel testul `tools-registry.cjs` eșuează.
+Textul de rezerva (`en`) din `tools.json` trebuie să fie identic cu `i18n.en` - altfel testul `tools-registry.cjs` eșuează.
 
 ---
 
 ## 4. Regulile de design (R1–R48)
 
-- **Single file:** totul în `index.html` — markup, CSS, JavaScript împreună
+- **Single file:** totul în `index.html` - markup, CSS, JavaScript împreună
 - **Zero dependențe:** nicio bibliotecă externă, niciun CDN
 - **Dark theme** default, cu opțiune de comutare la light
 - **Accent culoare proprie** (`--hue` în card, din `tools.json`)
 - **Offline ready:** funcționează fără conexiune după prima deschidere
 - **Fără telemetrie, fără cookie-uri, fără conturi**
-- **Fără cratime lungă (U+2014):** folosește `-` (hyphen) în tot textul vizibil. Înlocuiește `—` cu `-` oriunde apare. Testul `unit-atlas.cjs` verifică asta (regula R31).
+- **Fără cratime lungă (U+2014):** folosește `-` (hyphen) în tot textul vizibil. Înlocuiește `-` cu `-` oriunde apare. Testul `unit-atlas.cjs` verifică asta (regula R31).
 - **Link sponsor:** `https://paypal.me/TekiDeki` în footer (`foot.support`) + `FUNDING.yml` în repo
 - **Dimensiune reală:** `size.text` reflectă dimensiunea efectivă a `index.html`
 
 ---
 
-## 5. CI — testele care trebuie să treacă
+## 5. CI - testele care trebuie să treacă
 
 Rulă local înainte de push:
 
@@ -180,9 +180,9 @@ Format: `TekiDeki/<Nume-Aplicatie>`
 
 Vezi uneltele existente în `tools.json` ca model:
 
-- `convert` — Unit Atlas · Unit Converter
-- `promo-audit` — Promo-Package-Auditor
-- `salar-rs` — Salariu Brut-Neto RS 2026
+- `convert` - Unit Atlas · Unit Converter
+- `promo-audit` - Promo-Package-Auditor
+- `salar-rs` - Salariu Brut-Neto RS 2026
 
 Fiecare are `slug`, `path`, `hue`, `glyph`, și cele 4 limbi de traducere în `window.I18N`.
 
