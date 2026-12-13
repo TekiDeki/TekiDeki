@@ -1806,6 +1806,42 @@
       "size": {
         "text": "8 KB"
       }
+    },
+    {
+      "slug": "regex-tester",
+      "name": "Regex Tester",
+      "url": "https://tekideki.github.io/Regex-Tester/",
+      "repo": "https://github.com/TekiDeki/Regex-Tester",
+      "path": "/regex-tester",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Test JavaScript regular expressions in real time."
+      },
+      "desc": {
+        "text": "Enter a regex pattern and text to test against. Matches are shown instantly with support for global, ignore case and multiline flags. Nothing is uploaded."
+      },
+      "features": [
+        {
+          "text": "real-time regex matching"
+        },
+        {
+          "text": "flags: global, ignore case, multiline"
+        },
+        {
+          "text": "copy all matches"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
     }
   ]
 }
