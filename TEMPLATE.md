@@ -145,7 +145,7 @@ Textul de rezerva (`en`) din `tools.json` trebuie să fie identic cu `i18n.en` �
 - **Accent culoare proprie** (`--hue` în card, din `tools.json`)
 - **Offline ready:** funcționează fără conexiune după prima deschidere
 - **Fără telemetrie, fără cookie-uri, fără conturi**
-- **Fără cratime lungă (U+2014):** folosește `-` (hyphen) în tot textul vizibil — testul `unit-atlas.cjs` verifică asta (regula R31)
+- **Fără cratime lungă (U+2014):** folosește `-` (hyphen) în tot textul vizibil. Înlocuiește `—` cu `-` oriunde apare. Testul `unit-atlas.cjs` verifică asta (regula R31).
 - **Link sponsor:** `https://paypal.me/TekiDeki` în footer (`foot.support`) + `FUNDING.yml` în repo
 - **Dimensiune reală:** `size.text` reflectă dimensiunea efectivă a `index.html`
 
