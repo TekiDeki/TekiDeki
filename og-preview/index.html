@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Graph Previewer - TekiDeki</title>
+<meta name="description" content="Preview Open Graph meta tags for social sharing. Single file, offline, no upload.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --bg: #0b0f19; --fg: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --card: #111827; --border: #1f2937; --ok: #22c55e; --err: #f87171; --input: #1f2937; }
+  .light { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #0ea5e9; --card: #ffffff; --border: #cbd5e1; --ok: #15803d; --err: #dc2626; --input: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body { line-height: 1.5; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 0.125rem; }
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
+  .theme-toggle:hover { background: var(--border); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.375rem; font-weight: 500; }
+  .form-group input, .form-group textarea { font-family: inherit; font-size: 0.9375rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; outline: none; width: 100%; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .form-group textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .preview-card { background: #ffffff; border: 1px solid var(--border); border-radius: 0.625rem; padding: 1rem; margin-bottom: 1rem; color: #000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .preview-card.fb { background: #f0f2f5; border-radius: 0.75rem; }
+  .preview-card.tw { background: #ffffff; border: 1px solid #e7e9ec; border-radius: 0.625rem; }
+  .preview-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .preview-avatar { width: 32px; height: 32px; border-radius: 50%; background: #ddd; flex-shrink: 0; }
+  .preview-author { font-weight: 700; font-size: 0.875rem; }
+  .preview-time { font-size: 0.75rem; color: #656770; margin-left: auto; }
+  .preview-title { font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0 0.5rem 0; line-height: 1.2; }
+  .preview-image { width: 100%; max-width: 470px; height: 245px; background: #ddd; border-radius: 0.5rem; margin-bottom: 0.5rem; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; color: #656770; }
+  .preview-desc { font-size: 0.9375rem; color: #1c1e21; line-height: 1.4; margin-bottom: 0.5rem; }
+  .preview-url { font-size: 0.8125rem; color: #385898; margin-top: auto; }
+  .preview-discord { background: #2f3136; border-radius: 0.625rem; color: #fff; }
+  .preview-discord .preview-title { color: #fff; }
+  .preview-discord .preview-desc { color: #b9bbbe; }
+  .preview-discord .preview-url { color: #89b3f3; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; margin-top: 0.25rem; }
+  .result-card { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border); border-radius: 0.625rem; padding: 1.5rem; margin-bottom: 1rem; }
+  textarea.result { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; background: var(--input); color: var(--ok); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem; outline: none; resize: vertical; min-height: 200px; }
+  textarea.result:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .btn-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { background: var(--accent); color: #000; border: none; padding: 0.625rem 1rem; border-radius: 0.625rem; font-weight: 600; cursor: pointer; font-size: 0.9375rem; }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: var(--border); color: var(--fg); }
+  footer { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .error-msg { color: var(--err); font-size: 0.8125rem; margin-top: 0.5rem; grid-column: 1 / -1; }
+  .hint { font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem; grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Open Graph Previewer</h1>
+        <div class="subtitle">Preview how your page looks when shared on social media - no upload, no server.</div>
+      </div>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div>
+      <div class="form-group">
+        <label>Page title</label>
+        <input type="text" id="titleInput" placeholder="My Page Title">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="descInput" rows="3" placeholder="A short description of the page"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Site name</label>
+        <input type="text" id="siteNameInput" placeholder="My Site">
+      </div>
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="url" id="imageInput" placeholder="https://example.com/image.png">
+      </div>
+      <div class="form-group">
+        <label>Canonical URL</label>
+        <input type="url" id="urlInput" placeholder="https://example.com/page">
+      </div>
+    </div>
+    <div>
+      <div class="preview-card fb">
+        <div class="preview-header">
+          <div class="preview-avatar"></div>
+          <div>
+            <div class="preview-author" id="fbAuthor">My Site</div>
+            <div class="preview-time" id="fbTime">Just now</div>
+          </div>
+        </div>
+        <div class="preview-title" id="fbTitle">My Page Title</div>
+        <div class="preview-image" id="fbImage">No image</div>
+        <div class="preview-desc" id="fbDesc">A short description of the page</div>
+        <div class="preview-url" id="fbUrl">https://example.com/page</div>
+      </div>
+      <div class="preview-card tw">
+        <div class="preview-header">
+          <div class="preview-avatar"></div>
+          <div>
+            <div class="preview-author" id="twAuthor">My Site</div>
+            <div class="preview-time" id="twTime">&#183; Just now</div>
+          </div>
+        </div>
+        <div class="preview-title" id="twTitle">My Page Title</div>
+        <div class="preview-image" id="twImage">No image</div>
+        <div class="preview-desc" id="twDesc">A short description of the page</div>
+        <div class="preview-url" id="twUrl">example.com/page</div>
+      </div>
+      <div class="preview-card preview-discord">
+        <div class="preview-header">
+          <div class="preview-avatar"></div>
+          <div>
+            <div class="preview-author" id="dcAuthor">My Site</div>
+          </div>
+        </div>
+        <div class="preview-title" id="dcTitle">My Page Title</div>
+        <div class="preview-image" id="dcImage">No image</div>
+        <div class="preview-desc" id="dcDesc">A short description of the page</div>
+        <div class="preview-url" id="dcUrl">example.com/page</div>
+      </div>
+    </div>
+    <div class="result-card">
+      <textarea id="tagsOutput" class="result" readonly></textarea>
+    </div>
+    <div class="btn-row">
+      <button id="copyBtn">Copy meta tags</button>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+    <div class="hint">Tags are generated in your browser. Nothing is uploaded or sent anywhere.</div>
+  </main>
+  <footer>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
+    <div style="margin-left:auto;">
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var titleInput = document.getElementById('titleInput');
+  var descInput = document.getElementById('descInput');
+  var siteNameInput = document.getElementById('siteNameInput');
+  var imageInput = document.getElementById('imageInput');
+  var urlInput = document.getElementById('urlInput');
+  var tagsOutput = document.getElementById('tagsOutput');
+
+  var fbAuthor = document.getElementById('fbAuthor');
+  var fbTitle = document.getElementById('fbTitle');
+  var fbDesc = document.getElementById('fbDesc');
+  var fbImage = document.getElementById('fbImage');
+  var fbUrl = document.getElementById('fbUrl');
+  var twAuthor = document.getElementById('twAuthor');
+  var twTitle = document.getElementById('twTitle');
+  var twDesc = document.getElementById('twDesc');
+  var twImage = document.getElementById('twImage');
+  var twUrl = document.getElementById('twUrl');
+  var dcAuthor = document.getElementById('dcAuthor');
+  var dcTitle = document.getElementById('dcTitle');
+  var dcDesc = document.getElementById('dcDesc');
+  var dcImage = document.getElementById('dcImage');
+  var dcUrl = document.getElementById('dcUrl');
+
+  var now = new Date();
+  var timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+  function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(text || ''));
+    return div.innerHTML;
+  }
+
+  function escapeAttr(text) {
+    return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function generate() {
+    var title = escapeHtml(titleInput.value.trim() || 'Page Title');
+    var desc = escapeHtml(descInput.value.trim() || 'Page description');
+    var siteName = escapeHtml(siteNameInput.value.trim() || 'My Site');
+    var image = escapeAttr(imageInput.value.trim());
+    var url = escapeAttr(urlInput.value.trim());
+
+    fbAuthor.textContent = siteName;
+    fbTime.textContent = timeStr;
+    fbTitle.textContent = title;
+    fbDesc.textContent = desc;
+    fbUrl.textContent = url;
+    fbImage.innerHTML = image ? '<img src="' + image + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">' : 'No image';
+
+    twAuthor.textContent = siteName;
+    twTime.textContent = timeStr;
+    twTitle.textContent = title;
+    twDesc.textContent = desc;
+    twUrl.textContent = url.replace(/^https?:\/\//, '');
+    twImage.innerHTML = image ? '<img src="' + image + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">' : 'No image';
+
+    dcAuthor.textContent = siteName;
+    dcTitle.textContent = title;
+    dcDesc.textContent = desc;
+    dcUrl.textContent = url.replace(/^https?:\/\//, '');
+    dcImage.innerHTML = image ? '<img src="' + image + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="">' : 'No image';
+
+    var lines = [];
+    lines.push('<meta charset="UTF-8">');
+    lines.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+    lines.push('<meta name="description" content="' + escapeAttr(descInput.value.trim()) + '">');
+    lines.push('<meta property="og:title" content="' + escapeAttr(titleInput.value.trim()) + '">');
+    lines.push('<meta property="og:description" content="' + escapeAttr(descInput.value.trim()) + '">');
+    lines.push('<meta property="og:type" content="website">');
+    lines.push('<meta property="og:url" content="' + escapeAttr(urlInput.value.trim()) + '">');
+    if (siteNameInput.value.trim()) lines.push('<meta property="og:site_name" content="' + escapeAttr(siteNameInput.value.trim()) + '">');
+    if (imageInput.value.trim()) lines.push('<meta property="og:image" content="' + escapeAttr(imageInput.value.trim()) + '">');
+    lines.push('<meta name="twitter:card" content="summary_large_image">');
+    lines.push('<meta name="twitter:title" content="' + escapeAttr(titleInput.value.trim()) + '">');
+    lines.push('<meta name="twitter:description" content="' + escapeAttr(descInput.value.trim()) + '">');
+    if (imageInput.value.trim()) lines.push('<meta name="twitter:image" content="' + escapeAttr(imageInput.value.trim()) + '">');
+
+    tagsOutput.value = lines.join('\n');
+  }
+
+  [titleInput, descInput, siteNameInput, imageInput, urlInput].forEach(function(el){
+    el.addEventListener('input', generate);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function() {
+    navigator.clipboard.writeText(tagsOutput.value);
+    var btn = document.getElementById('copyBtn');
+    var old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = old; }, 1200);
+  });
+  document.getElementById('clearBtn').addEventListener('click', function() {
+    titleInput.value = '';
+    descInput.value = '';
+    siteNameInput.value = '';
+    imageInput.value = '';
+    urlInput.value = '';
+    generate();
+  });
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    document.documentElement.classList.toggle('light');
+  });
+
+  generate();
+})();
+</script>
+</body>
+</html>

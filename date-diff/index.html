@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Difference Calculator - TekiDeki</title>
+<meta name="description" content="Calculate the difference between two dates. Single file, offline, no upload.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --bg: #0b0f19; --fg: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --card: #111827; --border: #1f2937; --ok: #22c55e; --err: #f87171; --input: #1f2937; }
+  .light { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #0ea5e9; --card: #ffffff; --border: #cbd5e1; --ok: #15803d; --err: #dc2626; --input: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body { line-height: 1.5; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 0.125rem; }
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
+  .theme-toggle:hover { background: var(--border); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.375rem; font-weight: 500; }
+  .form-group input { font-family: inherit; font-size: 0.9375rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; outline: none; width: 100%; }
+  .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .checkbox-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--fg); }
+  .checkbox-row input { margin: 0; width: 1rem; height: 1rem; }
+  .result-card { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border); border-radius: 0.625rem; padding: 1.5rem; text-align: center; }
+  .result-big { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 3rem; font-weight: 700; color: var(--ok); margin: 0.5rem 0; }
+  .result-label { font-size: 0.875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+  .result-detail { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; }
+  .result-detail div { padding: 0.5rem; background: var(--input); border-radius: 0.5rem; text-align: center; }
+  .result-detail .val { font-weight: 700; color: var(--fg); display: block; font-size: 1.125rem; }
+  .result-detail .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .btn-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; justify-content: center; }
+  button { background: var(--accent); color: #000; border: none; padding: 0.625rem 1rem; border-radius: 0.625rem; font-weight: 600; cursor: pointer; font-size: 0.9375rem; }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: var(--border); color: var(--fg); }
+  footer { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .error-msg { color: var(--err); font-size: 0.8125rem; margin-top: 0.5rem; grid-column: 1 / -1; text-align: center; }
+  .hint { font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem; grid-column: 1 / -1; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Date Difference Calculator</h1>
+        <div class="subtitle">Calculate the difference between two dates - no upload, no server.</div>
+      </div>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div>
+      <div class="form-group">
+        <label>Start date</label>
+        <input type="date" id="startDateInput">
+      </div>
+      <div class="form-group">
+        <label>End date</label>
+        <input type="date" id="endDateInput">
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="includeEndInput">
+        <span>Include end date in count</span>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="businessDaysInput">
+        <span>Business days only (exclude weekends)</span>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+    <div class="result-card">
+      <div id="resultDays" class="result-big">0</div>
+      <div id="resultLabel" class="result-label">days</div>
+      <div class="result-detail">
+        <div><span class="val" id="detailWeeks">0</span><span class="lbl">weeks</span></div>
+        <div><span class="val" id="detailMonths">0</span><span class="lbl">months</span></div>
+        <div><span class="val" id="detailYears">0</span><span class="lbl">years</span></div>
+        <div><span class="val" id="detailBusiness">0</span><span class="lbl">business days</span></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button id="todayBtn">Set today</button>
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+    <div class="hint">Calculation happens in your browser. Nothing is uploaded or sent anywhere.</div>
+  </main>
+  <footer>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
+    <div style="margin-left:auto;">
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var startDateInput = document.getElementById('startDateInput');
+  var endDateInput = document.getElementById('endDateInput');
+  var includeEndInput = document.getElementById('includeEndInput');
+  var businessDaysInput = document.getElementById('businessDaysInput');
+  var resultDays = document.getElementById('resultDays');
+  var resultLabel = document.getElementById('resultLabel');
+  var detailWeeks = document.getElementById('detailWeeks');
+  var detailMonths = document.getElementById('detailMonths');
+  var detailYears = document.getElementById('detailYears');
+  var detailBusiness = document.getElementById('detailBusiness');
+  var errorMsg = document.getElementById('errorMsg');
+
+  function parseDate(str) {
+    if (!str) return null;
+    var parts = str.split('-');
+    return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  }
+
+  function daysBetween(d1, d2) {
+    var ms = d2 - d1;
+    return ms / (1000 * 60 * 60 * 24);
+  }
+
+  function businessDaysBetween(d1, d2) {
+    var count = 0;
+    var current = new Date(d1);
+    while (current < d2) {
+      var day = current.getDay();
+      if (day !== 0 && day !== 6) count++;
+      current.setDate(current.getDate() + 1);
+    }
+    return count;
+  }
+
+  function formatDMY(days) {
+    var years = Math.floor(days / 365.25);
+    var remaining = days - years * 365.25;
+    var months = Math.floor(remaining / 30.44);
+    remaining = days - years * 365.25 - months * 30.44;
+    var weeks = Math.floor(remaining / 7);
+    var remainingDays = Math.floor(remaining - weeks * 7);
+    return { years: years, months: months, weeks: weeks, days: remainingDays };
+  }
+
+  function calculate() {
+    errorMsg.textContent = '';
+    var d1 = parseDate(startDateInput.value);
+    var d2 = parseDate(endDateInput.value);
+
+    if (!d1 || !d2) {
+      resultDays.textContent = '-';
+      resultLabel.textContent = 'Pick both dates';
+      detailWeeks.textContent = '-';
+      detailMonths.textContent = '-';
+      detailYears.textContent = '-';
+      detailBusiness.textContent = '-';
+      return;
+    }
+
+    if (d2 < d1) {
+      errorMsg.textContent = 'End date must be after start date.';
+      resultDays.textContent = '-';
+      resultLabel.textContent = 'Invalid range';
+      detailWeeks.textContent = '-';
+      detailMonths.textContent = '-';
+      detailYears.textContent = '-';
+      detailBusiness.textContent = '-';
+      return;
+    }
+
+    var rawDays = daysBetween(d1, d2);
+    var days = includeEndInput.checked ? Math.floor(rawDays) + 1 : Math.floor(rawDays);
+    var business = businessDaysInput.checked ? businessDaysBetween(d1, d2) : null;
+
+    resultDays.textContent = days;
+    resultLabel.textContent = days === 1 ? 'day' : 'days';
+
+    var dmy = formatDMY(days);
+    detailWeeks.textContent = dmy.years * 52 + dmy.weeks;
+    detailMonths.textContent = dmy.years * 12 + dmy.months;
+    detailYears.textContent = dmy.years;
+    detailBusiness.textContent = business !== null ? business : '-';
+  }
+
+  [startDateInput, endDateInput, includeEndInput, businessDaysInput].forEach(function(el){
+    el.addEventListener('change', calculate);
+    el.addEventListener('input', calculate);
+  });
+
+  document.getElementById('todayBtn').addEventListener('click', function() {
+    var today = new Date().toISOString().split('T')[0];
+    if (!startDateInput.value) startDateInput.value = today;
+    if (!endDateInput.value) endDateInput.value = today;
+    calculate();
+  });
+  document.getElementById('clearBtn').addEventListener('click', function() {
+    startDateInput.value = '';
+    endDateInput.value = '';
+    includeEndInput.checked = false;
+    businessDaysInput.checked = false;
+    resultDays.textContent = '0';
+    resultLabel.textContent = 'days';
+    detailWeeks.textContent = '0';
+    detailMonths.textContent = '0';
+    detailYears.textContent = '0';
+    detailBusiness.textContent = '0';
+    errorMsg.textContent = '';
+  });
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    document.documentElement.classList.toggle('light');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemap.xml Generator - TekiDeki</title>
+<meta name="description" content="Generate XML sitemaps for your website. Single file, offline, no upload.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --bg: #0b0f19; --fg: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --card: #111827; --border: #1f2937; --ok: #22c55e; --err: #f87171; --input: #1f2937; }
+  .light { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #0ea5e9; --card: #ffffff; --border: #cbd5e1; --ok: #15803d; --err: #dc2626; --input: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body { line-height: 1.5; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 0.125rem; }
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
+  .theme-toggle:hover { background: var(--border); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  .url-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: end; }
+  .url-row input[type="url"] { flex: 1; font-family: inherit; font-size: 0.9375rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; outline: none; }
+  .url-row input[type="url"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .url-row select { font-family: inherit; font-size: 0.875rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; outline: none; }
+  .url-row button { font-size: 0.75rem; padding: 0.5rem; }
+  .url-list { max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem; background: var(--input); margin-bottom: 1rem; }
+  .url-item { display: flex; justify-content: space-between; padding: 0.375rem 0.5rem; border-bottom: 1px solid var(--border); font-size: 0.8125rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  .url-item:last-child { border-bottom: none; }
+  .remove-btn { background: none; border: none; color: var(--err); cursor: pointer; font-size: 0.75rem; }
+  .remove-btn:hover { text-decoration: underline; }
+  .form-group { margin-bottom: 0.75rem; }
+  .form-group label { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.375rem; font-weight: 500; }
+  .form-group input, .form-group select { font-family: inherit; font-size: 0.9375rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.5rem 0.75rem; outline: none; width: 100%; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .result-card { grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border); border-radius: 0.625rem; padding: 1.5rem; margin-bottom: 1rem; }
+  textarea.result { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; background: var(--input); color: var(--ok); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem; outline: none; resize: vertical; min-height: 200px; }
+  textarea.result:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .btn-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { background: var(--accent); color: #000; border: none; padding: 0.625rem 1rem; border-radius: 0.625rem; font-weight: 600; cursor: pointer; font-size: 0.9375rem; }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: var(--border); color: var(--fg); }
+  footer { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .error-msg { color: var(--err); font-size: 0.8125rem; margin-top: 0.5rem; grid-column: 1 / -1; }
+  .hint { font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem; grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Sitemap.xml Generator</h1>
+        <div class="subtitle">Generate XML sitemaps for your website - no upload, no server.</div>
+      </div>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div>
+      <div class="form-group">
+        <label>Website URL (for lastmod context)</label>
+        <input type="url" id="siteUrlInput" placeholder="https://example.com">
+      </div>
+      <div class="form-group">
+        <label>Default change frequency</label>
+        <select id="defaultFreqInput">
+          <option value="monthly">Monthly</option>
+          <option value="weekly">Weekly</option>
+          <option value="daily">Daily</option>
+          <option value="yearly">Yearly</option>
+          <option value="never">Never</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Default priority</label>
+        <select id="defaultPriorityInput">
+          <option value="0.5">0.5</option>
+          <option value="0.8">0.8</option>
+          <option value="1.0">1.0</option>
+          <option value="0.3">0.3</option>
+        </select>
+      </div>
+      <div class="url-row">
+        <input type="url" id="newUrlInput" placeholder="https://example.com/page">
+        <select id="newFreqInput">
+          <option value="">Use default</option>
+          <option value="monthly">Monthly</option>
+          <option value="weekly">Weekly</option>
+          <option value="daily">Daily</option>
+          <option value="yearly">Yearly</option>
+          <option value="never">Never</option>
+        </select>
+        <select id="newPriorityInput">
+          <option value="">Use default</option>
+          <option value="0.5">0.5</option>
+          <option value="0.8">0.8</option>
+          <option value="1.0">1.0</option>
+          <option value="0.3">0.3</option>
+        </select>
+        <button id="addUrlBtn">Add</button>
+      </div>
+      <div class="url-list" id="urlList"></div>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+    <div class="result-card">
+      <textarea id="sitemapOutput" class="result" readonly></textarea>
+    </div>
+    <div class="btn-row">
+      <button id="copyBtn">Copy sitemap.xml</button>
+      <button id="downloadBtn">Download sitemap.xml</button>
+      <button class="secondary" id="clearBtn">Clear all</button>
+    </div>
+    <div class="hint">Sitemap is generated in your browser. Nothing is uploaded or sent anywhere.</div>
+  </main>
+  <footer>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
+    <div style="margin-left:auto;">
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var siteUrlInput = document.getElementById('siteUrlInput');
+  var defaultFreqInput = document.getElementById('defaultFreqInput');
+  var defaultPriorityInput = document.getElementById('defaultPriorityInput');
+  var newUrlInput = document.getElementById('newUrlInput');
+  var newFreqInput = document.getElementById('newFreqInput');
+  var newPriorityInput = document.getElementById('newPriorityInput');
+  var addUrlBtn = document.getElementById('addUrlBtn');
+  var urlList = document.getElementById('urlList');
+  var sitemapOutput = document.getElementById('sitemapOutput');
+  var errorMsg = document.getElementById('errorMsg');
+
+  var urls = [];
+
+  function escapeXml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function renderList() {
+    urlList.innerHTML = '';
+    urls.forEach(function(u, i) {
+      var div = document.createElement('div');
+      div.className = 'url-item';
+      div.textContent = u.url + '  (' + (u.freq || 'default') + ', ' + (u.priority || 'default') + ')';
+      var btn = document.createElement('button');
+      btn.className = 'remove-btn';
+      btn.textContent = 'Remove';
+      btn.onclick = function() { removeUrl(i); };
+      div.appendChild(btn);
+      urlList.appendChild(div);
+    });
+    generate();
+  }
+
+  function addUrl() {
+    var url = newUrlInput.value.trim();
+    if (!url) return;
+    if (urls.some(function(u){ return u.url === url; })) {
+      errorMsg.textContent = 'URL already added.';
+      return;
+    }
+    errorMsg.textContent = '';
+    urls.push({
+      url: url,
+      freq: newFreqInput.value || null,
+      priority: newPriorityInput.value || null
+    });
+    newUrlInput.value = '';
+    renderList();
+  }
+
+  function removeUrl(i) {
+    urls.splice(i, 1);
+    renderList();
+  }
+
+  function generate() {
+    var now = new Date();
+    var lastmod = now.toISOString().split('T')[0];
+    var defaultFreq = defaultFreqInput.value;
+    var defaultPriority = defaultPriorityInput.value;
+
+    var lines = [];
+    lines.push('<?xml version="1.0" encoding="UTF-8"?>');
+    lines.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+
+    urls.forEach(function(u) {
+      lines.push('  <url>');
+      lines.push('    <loc>' + escapeXml(u.url) + '</loc>');
+      lines.push('    <lastmod>' + lastmod + '</lastmod>');
+      lines.push('    <changefreq>' + escapeXml(u.freq || defaultFreq) + '</changefreq>');
+      lines.push('    <priority>' + escapeXml(u.priority || defaultPriority) + '</priority>');
+      lines.push('  </url>');
+    });
+
+    lines.push('</urlset>');
+    sitemapOutput.value = lines.join('\n');
+  }
+
+  function copy() {
+    navigator.clipboard.writeText(sitemapOutput.value);
+    var btn = document.getElementById('copyBtn');
+    var old = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(function(){ btn.textContent = old; }, 1200);
+  }
+
+  function download() {
+    var blob = new Blob([sitemapOutput.value], { type: 'application/xml' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'sitemap.xml';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clear() {
+    siteUrlInput.value = '';
+    defaultFreqInput.value = 'monthly';
+    defaultPriorityInput.value = '0.5';
+    newUrlInput.value = '';
+    newFreqInput.value = '';
+    newPriorityInput.value = '';
+    urls = [];
+    renderList();
+    errorMsg.textContent = '';
+  }
+
+  addUrlBtn.addEventListener('click', addUrl);
+  newUrlInput.addEventListener('keypress', function(e){ if (e.key === 'Enter') addUrl(); });
+  document.getElementById('copyBtn').addEventListener('click', copy);
+  document.getElementById('downloadBtn').addEventListener('click', download);
+  document.getElementById('clearBtn').addEventListener('click', clear);
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    document.documentElement.classList.toggle('light');
+  });
+
+  renderList();
+})();
+</script>
+</body>
+</html>

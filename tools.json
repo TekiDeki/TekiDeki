@@ -2398,6 +2398,239 @@
       "size": {
         "text": "9 KB"
       }
+    },
+    {
+      "slug": "html-entities",
+      "name": "HTML Entities Encoder & Decoder",
+      "url": "https://tekideki.github.io/html-entities/",
+      "repo": "https://github.com/TekiDeki/html-entities",
+      "path": "/html-entities",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Encode and decode HTML entities - no upload, no server."
+      },
+      "desc": {
+        "text": "Encode special characters to HTML entities and decode them back to plain text. Handles named and numeric entities. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "encode to HTML entities"
+        },
+        {
+          "text": "decode from HTML entities"
+        },
+        {
+          "text": "named and numeric entities"
+        },
+        {
+          "text": "real-time conversion"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "robots-txt",
+      "name": "Robots.txt Generator",
+      "url": "https://tekideki.github.io/robots-txt/",
+      "repo": "https://github.com/TekiDeki/robots-txt",
+      "path": "/robots-txt",
+      "tags": [
+        "dev",
+        "seo"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate robots.txt files for your website - no upload, no server."
+      },
+      "desc": {
+        "text": "Generate allow/disallow rules for search engine crawlers. Add sitemap reference, crawl-delay, and custom user-agent rules. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "allow/disallow rules"
+        },
+        {
+          "text": "custom user-agents"
+        },
+        {
+          "text": "crawl-delay support"
+        },
+        {
+          "text": "sitemap reference"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "sitemap-gen",
+      "name": "Sitemap.xml Generator",
+      "url": "https://tekideki.github.io/sitemap-gen/",
+      "repo": "https://github.com/TekiDeki/sitemap-gen",
+      "path": "/sitemap-gen",
+      "tags": [
+        "dev",
+        "seo"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate XML sitemaps for your website - no upload, no server."
+      },
+      "desc": {
+        "text": "Generate valid XML sitemaps with lastmod, changefreq, and priority per URL. Copy or download sitemap.xml. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "XML sitemap format"
+        },
+        {
+          "text": "lastmod / changefreq / priority"
+        },
+        {
+          "text": "multiple URLs"
+        },
+        {
+          "text": "XML download"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
+    },
+    {
+      "slug": "date-diff",
+      "name": "Date Difference Calculator",
+      "url": "https://tekideki.github.io/date-diff/",
+      "repo": "https://github.com/TekiDeki/date-diff",
+      "path": "/date-diff",
+      "tags": [
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Calculate the difference between two dates - no upload, no server."
+      },
+      "desc": {
+        "text": "Calculate the difference in days, weeks, months, and years between two dates. Optional business days calculation. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "days, weeks, months, years"
+        },
+        {
+          "text": "business days option"
+        },
+        {
+          "text": "include end date"
+        },
+        {
+          "text": "real-time calculation"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "tip-calc",
+      "name": "Tip Calculator",
+      "url": "https://tekideki.github.io/tip-calc/",
+      "repo": "https://github.com/TekiDeki/tip-calc",
+      "path": "/tip-calc",
+      "tags": [
+        "util",
+        "money"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Calculate tips and split bills - no upload, no server."
+      },
+      "desc": {
+        "text": "Calculate tip amount from bill total and percentage. Split bill across multiple people with round up option. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "tip amount calculation"
+        },
+        {
+          "text": "bill splitting"
+        },
+        {
+          "text": "custom tip percentages"
+        },
+        {
+          "text": "round up option"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "og-preview",
+      "name": "Open Graph Previewer",
+      "url": "https://tekideki.github.io/og-preview/",
+      "repo": "https://github.com/TekiDeki/og-preview",
+      "path": "/og-preview",
+      "tags": [
+        "dev",
+        "seo"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Preview Open Graph meta tags for social sharing - no upload, no server."
+      },
+      "desc": {
+        "text": "Preview how your page looks when shared on Facebook, Twitter, LinkedIn, Discord, and iMessage. Copy generated meta tags. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "Facebook / Twitter preview"
+        },
+        {
+          "text": "LinkedIn / Discord / iMessage"
+        },
+        {
+          "text": "meta tag generation"
+        },
+        {
+          "text": "real-time preview"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
     }
   ]
 }

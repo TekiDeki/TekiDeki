@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Entities Encoder &amp; Decoder - TekiDeki</title>
+<meta name="description" content="Encode and decode HTML entities. Single file, offline, no upload.">
+<meta name="color-scheme" content="dark light">
+<style>
+  :root { --bg: #0b0f19; --fg: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --card: #111827; --border: #1f2937; --ok: #22c55e; --err: #f87171; --input: #1f2937; }
+  .light { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #0ea5e9; --card: #ffffff; --border: #cbd5e1; --ok: #15803d; --err: #dc2626; --input: #ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  body { line-height: 1.5; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  header { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 10; }
+  .header-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-top: 0.125rem; }
+  .controls { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  .theme-toggle { background: none; border: 1px solid var(--border); color: var(--fg); padding: 0.4rem 0.6rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; }
+  .theme-toggle:hover { background: var(--border); }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  .pane { background: var(--card); border: 1px solid var(--border); border-radius: 0.625rem; padding: 1rem; display: flex; flex-direction: column; height: 60vh; }
+  .pane-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.875rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  textarea { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; background: var(--input); color: var(--fg); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem; outline: none; resize: vertical; }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .mode-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; margin-bottom: 1rem; justify-content: center; flex-wrap: wrap; }
+  .mode-btn { background: var(--border); color: var(--fg); border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.875rem; font-weight: 500; }
+  .mode-btn.active { background: var(--accent); color: #000; }
+  .mode-btn:hover { opacity: 0.9; }
+  .btn-row { grid-column: 1 / -1; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  button { background: var(--accent); color: #000; border: none; padding: 0.625rem 1rem; border-radius: 0.625rem; font-weight: 600; cursor: pointer; font-size: 0.9375rem; }
+  button:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: var(--border); color: var(--fg); }
+  footer { grid-column: 1 / -1; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .error-msg { color: var(--err); font-size: 0.8125rem; margin-top: 0.5rem; grid-column: 1 / -1; }
+  .hint { font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem; grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>HTML Entities Encoder &amp; Decoder</h1>
+        <div class="subtitle">Encode and decode HTML entities - no upload, no server.</div>
+      </div>
+      <div class="controls">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="mode-row">
+      <button class="mode-btn active" id="modeEncode">Encode</button>
+      <button class="mode-btn" id="modeDecode">Decode</button>
+    </div>
+    <div class="pane">
+      <div class="pane-header">
+        <span>Input</span>
+        <button id="inputPaste">Paste</button>
+      </div>
+      <textarea id="inputText" spellcheck="false" placeholder="Type text here...">&lt;div class=&quot;card&quot;&gt;Hello &amp; welcome&lt;/div&gt;</textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-header">
+        <span>Output</span>
+        <button id="outputCopy">Copy</button>
+      </div>
+      <textarea id="outputText" readonly spellcheck="false"></textarea>
+    </div>
+    <div id="errorMsg" class="error-msg"></div>
+    <div class="btn-row">
+      <button class="secondary" id="clearBtn">Clear</button>
+    </div>
+    <div class="hint">Encoding/decoding happens in your browser. Nothing is uploaded or sent anywhere.</div>
+  </main>
+  <footer>
+    <div>TekiDeki - small, fast web tools. Privacy first.</div>
+    <div style="margin-left:auto;">
+      <a href="https://paypal.me/TekiDeki" target="_blank" rel="noopener">Sponsor</a>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var inputText = document.getElementById('inputText');
+  var outputText = document.getElementById('outputText');
+  var modeEncode = document.getElementById('modeEncode');
+  var modeDecode = document.getElementById('modeDecode');
+  var errorMsg = document.getElementById('errorMsg');
+
+  var entityMap = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  };
+
+  var reverseMap = {};
+  Object.keys(entityMap).forEach(function(k){ reverseMap[entityMap[k]] = k; });
+
+  function encode(text) {
+    return text.replace(/[&<>"']/g, function(ch) { return entityMap[ch]; });
+  }
+
+  function decode(text) {
+    return text.replace(/&([a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);/g, function(match, entity) {
+      if (reverseMap[match]) return reverseMap[match];
+      if (entity.charAt(0) === '#') {
+        var code = entity.charAt(1).toLowerCase() === 'x'
+          ? parseInt(entity.slice(2), 16)
+          : parseInt(entity.slice(1), 10);
+        if (!isNaN(code)) return String.fromCodePoint ? String.fromCodePoint(code) : String.fromCharCode(code);
+      }
+      return match;
+    });
+  }
+
+  function convert() {
+    errorMsg.textContent = '';
+    var input = inputText.value;
+    if (modeEncode.classList.contains('active')) {
+      outputText.value = encode(input);
+    } else {
+      try {
+        outputText.value = decode(input);
+      } catch (e) {
+        errorMsg.textContent = 'Invalid entity format';
+        outputText.value = decode(input);
+      }
+    }
+  }
+
+  function clear() {
+    inputText.value = '';
+    outputText.value = '';
+    errorMsg.textContent = '';
+  }
+
+  inputText.addEventListener('input', convert);
+  modeEncode.addEventListener('click', function() {
+    modeEncode.classList.add('active');
+    modeDecode.classList.remove('active');
+    convert();
+  });
+  modeDecode.addEventListener('click', function() {
+    modeDecode.classList.add('active');
+    modeEncode.classList.remove('active');
+    convert();
+  });
+  document.getElementById('outputCopy').addEventListener('click', function() {
+    navigator.clipboard.writeText(outputText.value);
+    var old = document.getElementById('outputCopy').textContent;
+    document.getElementById('outputCopy').textContent = 'Copied!';
+    setTimeout(function(){ document.getElementById('outputCopy').textContent = old; }, 1200);
+  });
+  document.getElementById('clearBtn').addEventListener('click', clear);
+  document.getElementById('themeToggle').addEventListener('click', function() {
+    document.documentElement.classList.toggle('light');
+  });
+  document.getElementById('inputPaste').addEventListener('click', function() {
+    navigator.clipboard.readText().then(function(text){ inputText.value = text; convert(); });
+  });
+
+  convert();
+})();
+</script>
+</body>
+</html>
