@@ -2402,7 +2402,7 @@
     {
       "slug": "html-entities",
       "name": "HTML Entities Encoder & Decoder",
-      "url": "https://tekideki.github.io/Html-Entities/",
+      "url": "https://tekideki.github.io/html-entities/",
       "repo": "https://github.com/TekiDeki/html-entities",
       "path": "/html-entities",
       "tags": [
@@ -2441,7 +2441,7 @@
     {
       "slug": "robots-txt",
       "name": "Robots.txt Generator",
-      "url": "https://tekideki.github.io/Robots-Txt/",
+      "url": "https://tekideki.github.io/robots-txt/",
       "repo": "https://github.com/TekiDeki/robots-txt",
       "path": "/robots-txt",
       "tags": [
@@ -2480,7 +2480,7 @@
     {
       "slug": "sitemap-gen",
       "name": "Sitemap.xml Generator",
-      "url": "https://tekideki.github.io/Sitemap-Gen/",
+      "url": "https://tekideki.github.io/sitemap-gen/",
       "repo": "https://github.com/TekiDeki/sitemap-gen",
       "path": "/sitemap-gen",
       "tags": [
@@ -2519,7 +2519,7 @@
     {
       "slug": "date-diff",
       "name": "Date Difference Calculator",
-      "url": "https://tekideki.github.io/Date-Diff/",
+      "url": "https://tekideki.github.io/date-diff/",
       "repo": "https://github.com/TekiDeki/date-diff",
       "path": "/date-diff",
       "tags": [
@@ -2557,7 +2557,7 @@
     {
       "slug": "tip-calc",
       "name": "Tip Calculator",
-      "url": "https://tekideki.github.io/Tip-Calc/",
+      "url": "https://tekideki.github.io/tip-calc/",
       "repo": "https://github.com/TekiDeki/tip-calc",
       "path": "/tip-calc",
       "tags": [
@@ -2596,7 +2596,7 @@
     {
       "slug": "og-preview",
       "name": "Open Graph Previewer",
-      "url": "https://tekideki.github.io/Og-Preview/",
+      "url": "https://tekideki.github.io/og-preview/",
       "repo": "https://github.com/TekiDeki/og-preview",
       "path": "/og-preview",
       "tags": [
