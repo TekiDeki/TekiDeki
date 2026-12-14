@@ -2631,6 +2631,430 @@
       "size": {
         "text": "9 KB"
       }
+    },
+    {
+      "slug": "age-calculator",
+      "name": "Age Calculator",
+      "url": "https://tekideki.github.io/age-calculator/",
+      "repo": "https://github.com/TekiDeki/Age-Calculator",
+      "path": "/age-calculator",
+      "tags": [
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Calculate your age from birth date - no upload, no server."
+      },
+      "desc": {
+        "text": "Calculate age in years, months, weeks and days from birth date. Countdown to next birthday. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "age from birth date"
+        },
+        {
+          "text": "years, months, weeks, days"
+        },
+        {
+          "text": "birthday countdown"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "image-format-converter",
+      "name": "Image Format Converter",
+      "url": "https://tekideki.github.io/image-format-converter/",
+      "repo": "https://github.com/TekiDeki/Image-Format-Converter",
+      "path": "/image-format-converter",
+      "tags": [
+        "media",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Convert images between PNG, JPEG and WebP - images never leave your device."
+      },
+      "desc": {
+        "text": "Convert images between PNG, JPEG and WebP formats locally in your browser. Adjust quality, preview before download. No upload, no server."
+      },
+      "features": [
+        {
+          "text": "PNG / JPEG / WebP"
+        },
+        {
+          "text": "quality adjustment"
+        },
+        {
+          "text": "preview before download"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "10 KB"
+      }
+    },
+    {
+      "slug": "base-converter",
+      "name": "Base Converter",
+      "url": "https://tekideki.github.io/base-converter/",
+      "repo": "https://github.com/TekiDeki/Base-Converter",
+      "path": "/base-converter",
+      "tags": [
+        "dev",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Convert numbers between binary, octal, decimal and hexadecimal - no upload, no server."
+      },
+      "desc": {
+        "text": "Convert numbers between binary, octal, decimal and hexadecimal bases. Real-time conversion as you type. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "binary, octal, decimal, hex"
+        },
+        {
+          "text": "real-time conversion"
+        },
+        {
+          "text": "all bases supported"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "url-shortener",
+      "name": "URL Shortener",
+      "url": "https://tekideki.github.io/url-shortener/",
+      "repo": "https://github.com/TekiDeki/URL-Shortener",
+      "path": "/url-shortener",
+      "tags": [
+        "dev",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Create short links locally - no upload, no server."
+      },
+      "desc": {
+        "text": "Create short, memorable URLs that redirect to your long links. All links stored locally in your browser. No account, no server."
+      },
+      "features": [
+        {
+          "text": "create short links"
+        },
+        {
+          "text": "custom aliases"
+        },
+        {
+          "text": "local storage"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "favicon-generator",
+      "name": "Favicon Generator",
+      "url": "https://tekideki.github.io/favicon-generator/",
+      "repo": "https://github.com/TekiDeki/Favicon-Generator",
+      "path": "/favicon-generator",
+      "tags": [
+        "media",
+        "dev"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate favicons from images - no upload, no server."
+      },
+      "desc": {
+        "text": "Generate favicon.ico and PNG favicons in multiple sizes (16x16, 32x32, 48x48, 180x180) from any image. Download as ZIP. Works offline."
+      },
+      "features": [
+        {
+          "text": "favicon.ico generation"
+        },
+        {
+          "text": "multiple sizes"
+        },
+        {
+          "text": "ZIP download"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "10 KB"
+      }
+    },
+    {
+      "slug": "htaccess-generator",
+      "name": "Htaccess Generator",
+      "url": "https://tekideki.github.io/htaccess-generator/",
+      "repo": "https://github.com/TekiDeki/Htaccess-Generator",
+      "path": "/htaccess-generator",
+      "tags": [
+        "dev",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate Apache .htaccess files - no upload, no server."
+      },
+      "desc": {
+        "text": "Generate .htaccess rules for redirects, caching, security and compression. Copy or download the file. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "redirects rules"
+        },
+        {
+          "text": "caching headers"
+        },
+        {
+          "text": "security rules"
+        },
+        {
+          "text": "Gzip compression"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "credit-card-validator",
+      "name": "Credit Card Validator",
+      "url": "https://tekideki.github.io/credit-card-validator/",
+      "repo": "https://github.com/TekiDeki/Credit-Card-Validator",
+      "path": "/credit-card-validator",
+      "tags": [
+        "util",
+        "security"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Validate credit card numbers with Luhn algorithm - no upload, no server."
+      },
+      "desc": {
+        "text": "Validate credit card numbers using the Luhn algorithm. Detect card type (Visa, Mastercard, Amex, etc.). Everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "Luhn algorithm validation"
+        },
+        {
+          "text": "card type detection"
+        },
+        {
+          "text": "real-time validation"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "sql-formatter",
+      "name": "SQL Formatter & Validator",
+      "url": "https://tekideki.github.io/sql-formatter/",
+      "repo": "https://github.com/TekiDeki/SQL-Formatter",
+      "path": "/sql-formatter",
+      "tags": [
+        "dev",
+        "text"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Format and validate SQL queries locally - no upload, no server."
+      },
+      "desc": {
+        "text": "Format SQL queries with proper indentation and validate syntax. Supports SELECT, INSERT, UPDATE, DELETE. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "SQL formatting"
+        },
+        {
+          "text": "syntax validation"
+        },
+        {
+          "text": "multiple statement types"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
+    },
+    {
+      "slug": "roman-numeral-converter",
+      "name": "Roman Numeral Converter",
+      "url": "https://tekideki.github.io/roman-numeral-converter/",
+      "repo": "https://github.com/TekiDeki/Roman-Numeral-Converter",
+      "path": "/roman-numeral-converter",
+      "tags": [
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Convert between Arabic and Roman numerals - no upload, no server."
+      },
+      "desc": {
+        "text": "Convert between Arabic numbers and Roman numerals (1-3999). Real-time conversion both directions. Works offline - everything runs in your browser."
+      },
+      "features": [
+        {
+          "text": "Arabic to Roman"
+        },
+        {
+          "text": "Roman to Arabic"
+        },
+        {
+          "text": "1-3999 range"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "8 KB"
+      }
+    },
+    {
+      "slug": "dummy-data-generator",
+      "name": "Dummy Data Generator",
+      "url": "https://tekideki.github.io/dummy-data-generator/",
+      "repo": "https://github.com/TekiDeki/Dummy-Data-Generator",
+      "path": "/dummy-data-generator",
+      "tags": [
+        "dev",
+        "util"
+      ],
+      "hue": "#38bdf8",
+      "glyph": "{}",
+      "tag": {
+        "text": "Generate test data locally - no upload, no server."
+      },
+      "desc": {
+        "text": "Generate dummy data for testing: names, emails, addresses, phone numbers, credit cards. Export as CSV or JSON. Works offline."
+      },
+      "features": [
+        {
+          "text": "names, emails, addresses"
+        },
+        {
+          "text": "CSV / JSON export"
+        },
+        {
+          "text": "bulk generation"
+        },
+        {
+          "text": "dark / light theme"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "9 KB"
+      }
+    },
+    {
+      "slug": "poreski-kalkulator-rs",
+      "name": "Poreski Kalkulator RS",
+      "url": "https://tekideki.github.io/poreski-kalkulator-rs/",
+      "repo": "https://github.com/TekiDeki/Poreski-Kalkulator-RS",
+      "path": "/poreski-kalkulator-rs",
+      "tags": [
+        "finance",
+        "rs"
+      ],
+      "hue": "#22c55e",
+      "glyph": "{}",
+      "tag": {
+        "text": "Porezni kalkulator za Srbiju 2026 - bez Upload-a, bez servera."
+      },
+      "desc": {
+        "text": "Kalkulator poreza na dohodak fizičkih lica, doprinosa i neto plate za Srbiju 2026. Sve radi u vašem pretraživaču."
+      },
+      "features": [
+        {
+          "text": "PIO, zdravstveni, neosnovani doprinosi"
+        },
+        {
+          "text": "Porez na dohodak 10% / 20%"
+        },
+        {
+          "text": "Brut → Neto RS 2026"
+        },
+        {
+          "text": "offline, single file"
+        }
+      ],
+      "size": {
+        "text": "10 KB"
+      }
     }
   ]
 }
