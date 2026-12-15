@@ -539,42 +539,93 @@ if a short link (`/convert`, `/money`) is missing from `site/_redirects`.
 
 | App | Link |
 |:---:|:---|
-| ⇄ Unit Atlas · Unit Converter | **[tekideki.github.io/Unit-Converter](https://tekideki.github.io/Unit-Converter/)** |
-| 🛒 Which is cheaper? | **[tekideki.github.io/Which-is-cheaper](https://tekideki.github.io/Which-is-cheaper/)** |
-| 💰 Smart Money Manager | **[tekideki.github.io/Smart-Money-Manager](https://tekideki.github.io/Smart-Money-Manager/)** |
-| 🎨 AI Prompt Builder | **[tekideki.github.io/AI-Prompt-Builder](https://tekideki.github.io/AI-Prompt-Builder/)** |
-| ⚖️ BMI Calculator | **[tekideki.github.io/BMI-Calculator](https://tekideki.github.io/BMI-Calculator/)** |
-| 📱 Mobile Preview | **[tekideki.github.io/Mobile-Preview](https://tekideki.github.io/Mobile-Preview/)** |
-| 🏦 Loan & Amortization Calculator | **[tekideki.github.io/Loan-Calculator](https://tekideki.github.io/Loan-Calculator/)** |
-| ⚡ Circuit Lab | **[tekideki.github.io/Circuit-Simulator](https://tekideki.github.io/Circuit-Simulator/)** |
-| 📓 Bet Tracker | **[tekideki.github.io/Bet-Tracker](https://tekideki.github.io/Bet-Tracker/)** |
-| 🔤 LexiGen | **[tekideki.github.io/Generator-Random-Word](https://tekideki.github.io/Generator-Random-Word/)** |
-| ¶ Lorem Ipsum | **[tekideki.github.io/Generator-Lorem-Ipsum](https://tekideki.github.io/Generator-Lorem-Ipsum/)** |
-| 🔐 Password Generator | **[tekideki.github.io/Password-Generator](https://tekideki.github.io/Password-Generator/)** |
-| 📷 QR Scanner | **[tekideki.github.io/QR-Scanner](https://tekideki.github.io/QR-Scanner/)** |
-| 🖼️ Image Compressor | **[tekideki.github.io/Image-Compressor](https://tekideki.github.io/Image-Compressor/)** |
-| 🔊 Text-to-Speech Reader | **[tekideki.github.io/Text-to-Speech-Reader](https://tekideki.github.io/Text-to-Speech-Reader/)** |
-| 🎨 Palette Studio | **[tekideki.github.io/Palette-Studio](https://tekideki.github.io/Palette-Studio/)** |
-| 📅 Cycle Calendar | **[tekideki.github.io/Cycle-Calendar](https://tekideki.github.io/Cycle-Calendar/)** |
-| 👤 Photo Sheet | **[tekideki.github.io/Photo-Sheet](https://tekideki.github.io/Photo-Sheet/)** |
-| ✂️ Video Trimmer | **[tekideki.github.io/Video-Trim](https://tekideki.github.io/Video-Trim/)** |
-| 🌍 Meeting Planner | **[tekideki.github.io/Meeting-Planner](https://tekideki.github.io/Meeting-Planner/)** |
-| 📄 PDF Desk | **[tekideki.github.io/PDF-Desk](https://tekideki.github.io/PDF-Desk/)** |
-| 🖋️ Sign PDF | **[tekideki.github.io/Sign-PDF](https://tekideki.github.io/Sign-PDF/)** |
-| ▦ QR Generator | **[tekideki.github.io/QR-Generator](https://tekideki.github.io/QR-Generator/)** |
-| 🏷️ Barcode Generator | **[tekideki.github.io/Barcode-Generator](https://tekideki.github.io/Barcode-Generator/)** |
-| 📋 CV Builder | **[tekideki.github.io/CV-Builder](https://tekideki.github.io/CV-Builder/)** |
-| 📸 PDF to Images | **[tekideki.github.io/PDF-to-Images](https://tekideki.github.io/PDF-to-Images/)** |
-| 💬 Subtitle Cleaner | **[tekideki.github.io/Subtitle-Cleaner](https://tekideki.github.io/Subtitle-Cleaner/)** |
-| 🃏 Quiz-Deck | **[tekideki.github.io/Quiz-Deck](https://tekideki.github.io/Quiz-Deck/)** |
-| 🖼️ Icon-Desk | **[tekideki.github.io/Icon-Desk](https://tekideki.github.io/Icon-Desk/)** |
-| 📡 Internet Stability Test | **[tekideki.github.io/Internet-Stability-Test](https://tekideki.github.io/Internet-Stability-Test/)** |
-| 📊 CSV-Desk | **[tekideki.github.io/CSV-Desk](https://tekideki.github.io/CSV-Desk/)** |
-| #️⃣ Hash-Desk | **[tekideki.github.io/Hash-Desk](https://tekideki.github.io/Hash-Desk/)** |
-| 🔣 Base64 Encoder & Decoder | **[tekideki.github.io/Base64-Encoder](https://tekideki.github.io/Base64-Encoder/)** |
-| 📋 JSON Formatter & Validator | **[tekideki.github.io/JSON-Formatter](https://tekideki.github.io/JSON-Formatter/)** |
-| 🎮 Games | **[games.freehtml.dev](https://games.freehtml.dev/)** |
-| /AI Universal AI Commands | **[tekideki.github.io/Universal-AI-Commands](https://tekideki.github.io/Universal-AI-Commands/)** |
+| Age Calculator | **[tekideki.github.io/age-calculator](https://tekideki.github.io/age-calculator/)** |
+| AI Prompt Builder | **[tekideki.github.io/AI-Prompt-Builder](https://tekideki.github.io/AI-Prompt-Builder//)** |
+| Barcode Generator | **[tekideki.github.io/Barcode-Generator](https://tekideki.github.io/Barcode-Generator//)** |
+| Base Converter | **[tekideki.github.io/base-converter](https://tekideki.github.io/base-converter/)** |
+| Base64 Encoder & Decoder | **[tekideki.github.io/Base64-Encoder](https://tekideki.github.io/Base64-Encoder//)** |
+| Bet Tracker | **[tekideki.github.io/Bet-Tracker](https://tekideki.github.io/Bet-Tracker//)** |
+| Binary Converter | **[tekideki.github.io/binary-converter](https://tekideki.github.io/binary-converter/)** |
+| Calculator IMC · BMI | **[tekideki.github.io/BMI-Calculator](https://tekideki.github.io/BMI-Calculator//)** |
+| Case Converter | **[tekideki.github.io/Case-Converter](https://tekideki.github.io/Case-Converter//)** |
+| Circuit Lab | **[tekideki.github.io/Circuit-Simulator](https://tekideki.github.io/Circuit-Simulator//)** |
+| Color Contrast Checker | **[tekideki.github.io/Color-Contrast-Checker](https://tekideki.github.io/Color-Contrast-Checker//)** |
+| Color Picker | **[tekideki.github.io/Color-Picker](https://tekideki.github.io/Color-Picker//)** |
+| Countdown Timer | **[tekideki.github.io/countdown-timer](https://tekideki.github.io/countdown-timer/)** |
+| Credit Card Validator | **[tekideki.github.io/credit-card-validator](https://tekideki.github.io/credit-card-validator/)** |
+| Cron Expression Generator | **[tekideki.github.io/Cron-Expression-Generator](https://tekideki.github.io/Cron-Expression-Generator//)** |
+| CSS Formatter & Minifier | **[tekideki.github.io/CSS-Formatter-And-Minifier](https://tekideki.github.io/CSS-Formatter-And-Minifier//)** |
+| CSV-Desk | **[tekideki.github.io/CSV-Desk](https://tekideki.github.io/CSV-Desk//)** |
+| Currency Converter | **[tekideki.github.io/Currency-Converter](https://tekideki.github.io/Currency-Converter//)** |
+| CV Builder | **[tekideki.github.io/CV-Builder](https://tekideki.github.io/CV-Builder//)** |
+| Cycle Calendar | **[tekideki.github.io/Cycle-Calendar](https://tekideki.github.io/Cycle-Calendar//)** |
+| Date Difference Calculator | **[tekideki.github.io/date-diff](https://tekideki.github.io/date-diff/)** |
+| Dummy Data Generator | **[tekideki.github.io/dummy-data-generator](https://tekideki.github.io/dummy-data-generator/)** |
+| Email Validator | **[tekideki.github.io/email-validator](https://tekideki.github.io/email-validator/)** |
+| Favicon Generator | **[tekideki.github.io/favicon-generator](https://tekideki.github.io/favicon-generator/)** |
+| Games | **[games.freehtml.dev](https://games.freehtml.dev//)** |
+| Gradient Generator | **[tekideki.github.io/gradient-generator](https://tekideki.github.io/gradient-generator/)** |
+| Hash-Desk | **[tekideki.github.io/Hash-Desk](https://tekideki.github.io/Hash-Desk//)** |
+| Htaccess Generator | **[tekideki.github.io/htaccess-generator](https://tekideki.github.io/htaccess-generator/)** |
+| HTML Entities Encoder & Decoder | **[tekideki.github.io/html-entities](https://tekideki.github.io/html-entities/)** |
+| HTML Formatter & Minifier | **[tekideki.github.io/HTML-Formatter](https://tekideki.github.io/HTML-Formatter//)** |
+| HTML to Text | **[tekideki.github.io/html-to-text](https://tekideki.github.io/html-to-text/)** |
+| Image Compressor | **[tekideki.github.io/Image-Compressor](https://tekideki.github.io/Image-Compressor//)** |
+| Image Compressor | **[tekideki.github.io/image-compressor](https://tekideki.github.io/image-compressor/)** |
+| Image Format Converter | **[tekideki.github.io/image-format-converter](https://tekideki.github.io/image-format-converter/)** |
+| Image Resizer | **[tekideki.github.io/Image-Resizer](https://tekideki.github.io/Image-Resizer//)** |
+| Internet Stability Test | **[tekideki.github.io/Internet-Stability-Test](https://tekideki.github.io/Internet-Stability-Test//)** |
+| IP Subnet Calculator | **[tekideki.github.io/IP-Subnet-Calculator](https://tekideki.github.io/IP-Subnet-Calculator//)** |
+| JSON Formatter & Validator | **[tekideki.github.io/JSON-Formatter](https://tekideki.github.io/JSON-Formatter//)** |
+| JWT Decoder | **[tekideki.github.io/JWT-Decoder](https://tekideki.github.io/JWT-Decoder//)** |
+| LexiGen · Random Word | **[tekideki.github.io/Generator-Random-Word](https://tekideki.github.io/Generator-Random-Word//)** |
+| Loan & Amortization Calculator | **[tekideki.github.io/Loan-Calculator](https://tekideki.github.io/Loan-Calculator//)** |
+| Lorem Ipsum Generator | **[tekideki.github.io/Generator-Lorem-Ipsum](https://tekideki.github.io/Generator-Lorem-Ipsum//)** |
+| Markdown to HTML | **[tekideki.github.io/Markdown-To-HTML](https://tekideki.github.io/Markdown-To-HTML//)** |
+| Meeting Planner | **[tekideki.github.io/Meeting-Planner](https://tekideki.github.io/Meeting-Planner//)** |
+| Meta Tag Generator | **[tekideki.github.io/Meta-Tag-Generator](https://tekideki.github.io/Meta-Tag-Generator//)** |
+| Mobile Preview | **[tekideki.github.io/Mobile-Preview](https://tekideki.github.io/Mobile-Preview//)** |
+| Open Graph Previewer | **[tekideki.github.io/og-preview](https://tekideki.github.io/og-preview/)** |
+| OTP Generator | **[tekideki.github.io/otp-generator](https://tekideki.github.io/otp-generator/)** |
+| Palette Studio | **[tekideki.github.io/Palette-Studio](https://tekideki.github.io/Palette-Studio//)** |
+| Password Generator | **[tekideki.github.io/Password-Generator](https://tekideki.github.io/Password-Generator//)** |
+| Password Strength Checker | **[tekideki.github.io/Password-Strength](https://tekideki.github.io/Password-Strength//)** |
+| PDF Desk | **[tekideki.github.io/PDF-Desk](https://tekideki.github.io/PDF-Desk//)** |
+| PDF to Images | **[tekideki.github.io/PDF-to-Images](https://tekideki.github.io/PDF-to-Images//)** |
+| PDV Calculator RS 2026 | **[tekideki.github.io/PDV-Calculator-RS](https://tekideki.github.io/PDV-Calculator-RS//)** |
+| Percentage Calculator | **[tekideki.github.io/percentage-calculator](https://tekideki.github.io/percentage-calculator/)** |
+| Photo Sheet | **[tekideki.github.io/Photo-Sheet](https://tekideki.github.io/Photo-Sheet//)** |
+| Pomodoro Timer | **[tekideki.github.io/Pomodoro-Timer](https://tekideki.github.io/Pomodoro-Timer//)** |
+| Poreski Kalkulator RS | **[tekideki.github.io/poreski-kalkulator-rs](https://tekideki.github.io/poreski-kalkulator-rs/)** |
+| Promo-Package-Auditor | **[tekideki.github.io/Promo-Package-Auditor](https://tekideki.github.io/Promo-Package-Auditor//)** |
+| QR Generator | **[tekideki.github.io/QR-Generator](https://tekideki.github.io/QR-Generator//)** |
+| QR Scanner | **[tekideki.github.io/QR-Scanner](https://tekideki.github.io/QR-Scanner//)** |
+| Quiz-Deck | **[tekideki.github.io/Quiz-Deck](https://tekideki.github.io/Quiz-Deck//)** |
+| Random Number Generator | **[tekideki.github.io/Random-Number-Generator](https://tekideki.github.io/Random-Number-Generator//)** |
+| Regex Tester | **[tekideki.github.io/Regex-Tester](https://tekideki.github.io/Regex-Tester//)** |
+| Robots.txt Generator | **[tekideki.github.io/robots-txt](https://tekideki.github.io/robots-txt/)** |
+| Roman Numeral Converter | **[tekideki.github.io/roman-numeral-converter](https://tekideki.github.io/roman-numeral-converter/)** |
+| Salariu Brut-Neto RS 2026 | **[tekideki.github.io/Salariu-Brut-Neto-RS](https://tekideki.github.io/Salariu-Brut-Neto-RS//)** |
+| Sign PDF | **[tekideki.github.io/Sign-PDF](https://tekideki.github.io/Sign-PDF//)** |
+| Sitemap.xml Generator | **[tekideki.github.io/sitemap-gen](https://tekideki.github.io/sitemap-gen/)** |
+| Smart Money Manager | **[tekideki.github.io/Smart-Money-Manager](https://tekideki.github.io/Smart-Money-Manager//)** |
+| SQL Formatter & Validator | **[tekideki.github.io/sql-formatter](https://tekideki.github.io/sql-formatter/)** |
+| Strong Password Generator | **[tekideki.github.io/strong-password-generator](https://tekideki.github.io/strong-password-generator/)** |
+| Subtitle Cleaner | **[tekideki.github.io/Subtitle-Cleaner](https://tekideki.github.io/Subtitle-Cleaner//)** |
+| Text Diff | **[tekideki.github.io/Text-Diff](https://tekideki.github.io/Text-Diff//)** |
+| Text Stripper | **[tekideki.github.io/text-stripper](https://tekideki.github.io/text-stripper/)** |
+| Text-to-Speech Reader | **[tekideki.github.io/Text-to-Speech-Reader](https://tekideki.github.io/Text-to-Speech-Reader//)** |
+| Tip Calculator | **[tekideki.github.io/tip-calc](https://tekideki.github.io/tip-calc/)** |
+| Unit Atlas · Unit Converter | **[tekideki.github.io/Unit-Converter](https://tekideki.github.io/Unit-Converter//)** |
+| Unix Timestamp Converter | **[tekideki.github.io/Unix-Timestamp-Converter](https://tekideki.github.io/Unix-Timestamp-Converter//)** |
+| URL Encoder & Decoder | **[tekideki.github.io/URL-Encoder](https://tekideki.github.io/URL-Encoder//)** |
+| URL Shortener | **[tekideki.github.io/url-shortener](https://tekideki.github.io/url-shortener/)** |
+| UUID Generator | **[tekideki.github.io/UUID-Generator](https://tekideki.github.io/UUID-Generator//)** |
+| Video Trimmer | **[tekideki.github.io/Video-Trim](https://tekideki.github.io/Video-Trim//)** |
+| Which is cheaper? | **[tekideki.github.io/Which-is-cheaper](https://tekideki.github.io/Which-is-cheaper//)** |
+| Word Counter | **[tekideki.github.io/Word-Counter](https://tekideki.github.io/Word-Counter//)** |
+| XML to JSON | **[tekideki.github.io/XML-To-JSON](https://tekideki.github.io/XML-To-JSON//)** |
+
 
 **Personal site:** [freeHTML.dev](https://freehtml.dev/)
 
